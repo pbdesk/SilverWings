@@ -56,14 +56,20 @@ If you’d like a more detailed example of this setup, check out the [Next Coloc
    cd next-shadcn-admin-dashboard
    ```
 
-4. **Install dependencies**
+4. **Provision Bun via mise**
+   This project uses [mise](https://mise.jdx.dev) to pin the Bun version (see `mise.toml`).
    ```bash
-   npm install
+   mise install
    ```
 
-5. **Run the dev server**
+5. **Install dependencies**
    ```bash
-   npm run dev
+   bun install
+   ```
+
+6. **Run the dev server**
+   ```bash
+   bun dev
    ```
    App will be available at [http://localhost:3000](http://localhost:3000).
 

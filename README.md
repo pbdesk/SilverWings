@@ -95,6 +95,8 @@ _Deploy your own copy with one click._
 
 ### Run locally
 
+> **Prerequisite:** [mise](https://mise.jdx.dev) is used to provision Bun. Run `mise install` from the project root to pick up the pinned Bun version (`mise.toml`).
+
 1. **Clone the repository**
    ```bash
    git clone https://github.com/arhamkhnz/next-shadcn-admin-dashboard.git
@@ -107,12 +109,12 @@ _Deploy your own copy with one click._
    
 3. **Install dependencies**
    ```bash
-    npm install
+    bun install
    ```
 
 4. **Start the development server**
    ```bash
-   npm run dev
+   bun dev
    ```
 
 Your app will be running at [http://localhost:3000](http://localhost:3000)
@@ -121,7 +123,7 @@ Your app will be running at [http://localhost:3000](http://localhost:3000)
 
 Format, lint, and organize imports
 ```bash
-npx @biomejs/biome check --write
+bun check:fix
 ```
 > For more information on available rules, fixes, and CLI options, refer to the [Biome documentation](https://biomejs.dev/).
 
