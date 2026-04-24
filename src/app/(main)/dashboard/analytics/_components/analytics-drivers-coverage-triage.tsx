@@ -32,16 +32,16 @@ export function DriversCoverageTriage() {
       </CardHeader>
       <CardContent className="space-y-3">
         <div className="flex flex-wrap items-center gap-2">
-          <Badge variant="destructive" className="rounded-md font-medium">
+          <Badge className="rounded-md font-medium" variant="destructive">
             At Risk
           </Badge>
-          <Badge variant="outline" className="font-medium tabular-nums">
+          <Badge className="font-medium tabular-nums" variant="outline">
             1.9x / 3.0x
           </Badge>
-          <Badge variant="outline" className="font-medium tabular-nums">
+          <Badge className="font-medium tabular-nums" variant="outline">
             Gap $222,930
           </Badge>
-          <Badge variant="outline" className="font-medium tabular-nums">
+          <Badge className="font-medium tabular-nums" variant="outline">
             4 deals • ETA 10d
           </Badge>
         </div>
@@ -52,7 +52,7 @@ export function DriversCoverageTriage() {
 
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
           {leverOptions.map((lever) => (
-            <div key={lever.key} className="space-y-1 rounded-md border bg-muted/20 px-2.5 py-2">
+            <div className="space-y-1 rounded-md border bg-muted/20 px-2.5 py-2" key={lever.key}>
               <p className="text-muted-foreground text-xs">{lever.label}</p>
               <p className="font-semibold text-sm tabular-nums">{lever.value}</p>
               <p className="text-muted-foreground text-xs">{lever.context}</p>
@@ -72,7 +72,7 @@ export function DriversCoverageTriage() {
               Due: <span className="text-foreground">before next forecast call</span>
             </span>
           </div>
-          <Button variant="secondary" size="sm" className="h-7 px-3 text-xs">
+          <Button className="h-7 px-3 text-xs" size="sm" variant="secondary">
             Open top 5 deals
           </Button>
         </div>

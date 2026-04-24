@@ -21,7 +21,9 @@ const PreferencesStoreContext = createContext<StoreApi<PreferencesState> | null>
 const FONT_VALUES = Object.keys(fontRegistry) as FontKey[];
 
 function getSafeValue<T extends string>(raw: string | null, allowed: readonly T[]): T | undefined {
-  if (!raw) return undefined;
+  if (!raw) {
+    return;
+  }
   return allowed.includes(raw as T) ? (raw as T) : undefined;
 }
 
@@ -101,7 +103,9 @@ export const PreferencesStoreProvider = ({
     applyFromMode(startMode);
 
     const unsubscribeStore = store.subscribe((s, p) => {
-      if (s.themeMode !== p.themeMode) applyFromMode(s.themeMode);
+      if (s.themeMode !== p.themeMode) {
+        applyFromMode(s.themeMode);
+      }
     });
 
     return () => {
@@ -115,6 +119,8 @@ export const PreferencesStoreProvider = ({
 
 export const usePreferencesStore = <T,>(selector: (state: PreferencesState) => T): T => {
   const store = useContext(PreferencesStoreContext);
-  if (!store) throw new Error("Missing PreferencesStoreProvider");
+  if (!store) {
+    throw new Error("Missing PreferencesStoreProvider");
+  }
   return useStore(store, selector);
 };

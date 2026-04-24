@@ -37,7 +37,7 @@ export default async function Layout({ children }: Readonly<{ children: ReactNod
         } as React.CSSProperties
       }
     >
-      <AppSidebar variant={variant} collapsible={collapsible} />
+      <AppSidebar collapsible={collapsible} variant={variant} />
       <SidebarInset
         className={cn(
           "[html[data-content-layout=centered]_&>*]:mx-auto",
@@ -57,8 +57,8 @@ export default async function Layout({ children }: Readonly<{ children: ReactNod
             <div className="flex items-center gap-1 lg:gap-2">
               <SidebarTrigger className="-ml-1" />
               <Separator
-                orientation="vertical"
                 className="mx-2 data-[orientation=vertical]:h-4 data-[orientation=vertical]:self-center"
+                orientation="vertical"
               />
               <SearchDialog />
             </div>
@@ -67,13 +67,13 @@ export default async function Layout({ children }: Readonly<{ children: ReactNod
               <ThemeSwitcher />
               <Button asChild size="icon">
                 <Link
-                  prefetch={false}
-                  href="https://github.com/arhamkhnz/next-shadcn-admin-dashboard"
-                  target="_blank"
-                  rel="noreferrer"
                   aria-label="Open GitHub repository"
+                  href="https://github.com/arhamkhnz/next-shadcn-admin-dashboard"
+                  prefetch={false}
+                  rel="noreferrer"
+                  target="_blank"
                 >
-                  <SimpleIcon icon={siGithub} className="fill-primary-foreground" />
+                  <SimpleIcon className="fill-primary-foreground" icon={siGithub} />
                 </Link>
               </Button>
               <AccountSwitcher users={users} />

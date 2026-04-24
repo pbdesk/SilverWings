@@ -16,7 +16,7 @@ export function QuickActions() {
       <h2 className="text-xl tracking-tight">Quick Actions</h2>
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
         {quickActions.map((action) => (
-          <Button key={action.label} variant="outline" className="justify-start">
+          <Button className="justify-start" key={action.label} variant="outline">
             <action.icon data-icon="inline-start" />
             {action.label}
           </Button>

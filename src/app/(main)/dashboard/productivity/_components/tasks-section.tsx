@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import React from "react";
 
 import { Calendar1, Plus } from "lucide-react";
 
@@ -9,12 +9,12 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
-type Task = {
-  title: string;
+interface Task {
+  checked: boolean;
   tag: string;
   time: string;
-  checked: boolean;
-};
+  title: string;
+}
 
 const tasks: Task[] = [
   { title: "Finalize Q2 roadmap", tag: "Work", time: "10:00 AM", checked: false },
@@ -54,10 +54,10 @@ export function TasksSection() {
       <div className="overflow-hidden rounded-xl border bg-background shadow-xs">
         <div className="divide-y">
           {items.map((task) => (
-            <div key={task.title} className="flex items-center gap-2 p-4">
+            <div className="flex items-center gap-2 p-4" key={task.title}>
               <Checkbox
-                checked={task.checked}
                 aria-label={task.title}
+                checked={task.checked}
                 onCheckedChange={(checked) => {
                   setItems((current) =>
                     current.map((item) => (item.title === task.title ? { ...item, checked: checked === true } : item)),
@@ -68,7 +68,7 @@ export function TasksSection() {
                 <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
                   <div className="flex min-w-0 flex-col gap-2 lg:flex-row lg:items-center lg:gap-4">
                     <span className="truncate text-sm">{task.title}</span>
-                    <Badge variant="outline" className="px-3 py-1 font-normal">
+                    <Badge className="px-3 py-1 font-normal" variant="outline">
                       {task.tag}
                     </Badge>
                   </div>

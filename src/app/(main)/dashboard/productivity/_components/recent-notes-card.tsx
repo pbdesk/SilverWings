@@ -7,8 +7,12 @@ import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/componen
 const today = new Date();
 
 function formatNoteDate(date: Date) {
-  if (isToday(date)) return "Today";
-  if (isYesterday(date)) return "Yesterday";
+  if (isToday(date)) {
+    return "Today";
+  }
+  if (isYesterday(date)) {
+    return "Yesterday";
+  }
   return format(date, "MMM d");
 }
 
@@ -25,14 +29,14 @@ export function RecentNotesCard() {
       <CardHeader>
         <CardTitle>Recent Notes</CardTitle>
         <CardAction>
-          <Button variant="ghost" size="sm" className="text-muted-foreground">
+          <Button className="text-muted-foreground" size="sm" variant="ghost">
             View all
           </Button>
         </CardAction>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
         {recentNotes.map((note) => (
-          <div key={note.title} className="flex items-start gap-4">
+          <div className="flex items-start gap-4" key={note.title}>
             <note.icon className="size-5 text-muted-foreground" />
             <div className="min-w-0">
               <div className="truncate font-medium text-sm leading-none">{note.title}</div>

@@ -39,61 +39,73 @@ export function LayoutControls() {
   const font = usePreferencesStore((s) => s.font);
   const setFont = usePreferencesStore((s) => s.setFont);
 
-  const onThemePresetChange = (preset: ThemePreset) => {
+  const onThemePresetChange = async (preset: ThemePreset) => {
     applyThemePreset(preset);
     setThemePreset(preset);
-    void persistPreference("theme_preset", preset);
+    await persistPreference("theme_preset", preset);
   };
 
-  const onThemeModeChange = (mode: ThemeMode | "") => {
-    if (!mode) return;
+  const onThemeModeChange = async (mode: ThemeMode | "") => {
+    if (!mode) {
+      return;
+    }
     setThemeMode(mode);
-    void persistPreference("theme_mode", mode);
+    await persistPreference("theme_mode", mode);
   };
 
-  const onContentLayoutChange = (layout: ContentLayout | "") => {
-    if (!layout) return;
+  const onContentLayoutChange = async (layout: ContentLayout | "") => {
+    if (!layout) {
+      return;
+    }
     applyContentLayout(layout);
     setContentLayout(layout);
-    void persistPreference("content_layout", layout);
+    await persistPreference("content_layout", layout);
   };
 
-  const onNavbarStyleChange = (style: NavbarStyle | "") => {
-    if (!style) return;
+  const onNavbarStyleChange = async (style: NavbarStyle | "") => {
+    if (!style) {
+      return;
+    }
     applyNavbarStyle(style);
     setNavbarStyle(style);
-    void persistPreference("navbar_style", style);
+    await persistPreference("navbar_style", style);
   };
 
-  const onSidebarStyleChange = (value: SidebarVariant | "") => {
-    if (!value) return;
+  const onSidebarStyleChange = async (value: SidebarVariant | "") => {
+    if (!value) {
+      return;
+    }
     setSidebarVariant(value);
     applySidebarVariant(value);
-    void persistPreference("sidebar_variant", value);
+    await persistPreference("sidebar_variant", value);
   };
 
-  const onSidebarCollapseModeChange = (value: SidebarCollapsible | "") => {
-    if (!value) return;
+  const onSidebarCollapseModeChange = async (value: SidebarCollapsible | "") => {
+    if (!value) {
+      return;
+    }
     setSidebarCollapsible(value);
     applySidebarCollapsible(value);
-    void persistPreference("sidebar_collapsible", value);
+    await persistPreference("sidebar_collapsible", value);
   };
 
-  const onFontChange = (value: FontKey | "") => {
-    if (!value) return;
+  const onFontChange = async (value: FontKey | "") => {
+    if (!value) {
+      return;
+    }
     applyFont(value);
     setFont(value);
-    void persistPreference("font", value);
+    await persistPreference("font", value);
   };
 
-  const handleRestore = () => {
-    onThemePresetChange(PREFERENCE_DEFAULTS.theme_preset);
-    onThemeModeChange(PREFERENCE_DEFAULTS.theme_mode);
-    onContentLayoutChange(PREFERENCE_DEFAULTS.content_layout);
-    onNavbarStyleChange(PREFERENCE_DEFAULTS.navbar_style);
-    onSidebarStyleChange(PREFERENCE_DEFAULTS.sidebar_variant);
-    onSidebarCollapseModeChange(PREFERENCE_DEFAULTS.sidebar_collapsible);
-    onFontChange(PREFERENCE_DEFAULTS.font);
+  const handleRestore = async () => {
+    await onThemePresetChange(PREFERENCE_DEFAULTS.theme_preset);
+    await onThemeModeChange(PREFERENCE_DEFAULTS.theme_mode);
+    await onContentLayoutChange(PREFERENCE_DEFAULTS.content_layout);
+    await onNavbarStyleChange(PREFERENCE_DEFAULTS.navbar_style);
+    await onSidebarStyleChange(PREFERENCE_DEFAULTS.sidebar_variant);
+    await onSidebarCollapseModeChange(PREFERENCE_DEFAULTS.sidebar_collapsible);
+    await onFontChange(PREFERENCE_DEFAULTS.font);
   };
 
   return (
@@ -112,14 +124,14 @@ export function LayoutControls() {
           <div className="space-y-3 **:data-[slot=toggle-group]:w-full **:data-[slot=toggle-group-item]:flex-1 **:data-[slot=toggle-group-item]:text-xs">
             <div className="space-y-1">
               <Label className="font-medium text-xs">Theme Preset</Label>
-              <Select value={themePreset} onValueChange={onThemePresetChange}>
-                <SelectTrigger size="sm" className="w-full text-xs">
+              <Select onValueChange={onThemePresetChange} value={themePreset}>
+                <SelectTrigger className="w-full text-xs" size="sm">
                   <SelectValue placeholder="Preset" />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectGroup>
                     {THEME_PRESET_OPTIONS.map((preset) => (
-                      <SelectItem key={preset.value} className="text-xs" value={preset.value}>
+                      <SelectItem className="text-xs" key={preset.value} value={preset.value}>
                         <span
                           className="size-2.5 rounded-full"
                           style={{
@@ -137,14 +149,14 @@ export function LayoutControls() {
 
             <div className="space-y-1">
               <Label className="font-medium text-xs">Fonts</Label>
-              <Select value={font} onValueChange={onFontChange}>
-                <SelectTrigger size="sm" className="w-full text-xs">
+              <Select onValueChange={onFontChange} value={font}>
+                <SelectTrigger className="w-full text-xs" size="sm">
                   <SelectValue placeholder="Select font" />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectGroup>
                     {fontOptions.map((font) => (
-                      <SelectItem key={font.key} className="text-xs" value={font.key}>
+                      <SelectItem className="text-xs" key={font.key} value={font.key}>
                         {font.label}
                       </SelectItem>
                     ))}
@@ -156,19 +168,19 @@ export function LayoutControls() {
             <div className="space-y-1">
               <Label className="font-medium text-xs">Theme Mode</Label>
               <ToggleGroup
+                onValueChange={onThemeModeChange}
                 size="sm"
-                variant="outline"
                 type="single"
                 value={themeMode}
-                onValueChange={onThemeModeChange}
+                variant="outline"
               >
-                <ToggleGroupItem value="light" aria-label="Toggle light">
+                <ToggleGroupItem aria-label="Toggle light" value="light">
                   Light
                 </ToggleGroupItem>
-                <ToggleGroupItem value="dark" aria-label="Toggle dark">
+                <ToggleGroupItem aria-label="Toggle dark" value="dark">
                   Dark
                 </ToggleGroupItem>
-                <ToggleGroupItem value="system" aria-label="Toggle system">
+                <ToggleGroupItem aria-label="Toggle system" value="system">
                   System
                 </ToggleGroupItem>
               </ToggleGroup>
@@ -177,16 +189,16 @@ export function LayoutControls() {
             <div className="space-y-1">
               <Label className="font-medium text-xs">Page Layout</Label>
               <ToggleGroup
+                onValueChange={onContentLayoutChange}
                 size="sm"
-                variant="outline"
                 type="single"
                 value={contentLayout}
-                onValueChange={onContentLayoutChange}
+                variant="outline"
               >
-                <ToggleGroupItem value="centered" aria-label="Toggle centered">
+                <ToggleGroupItem aria-label="Toggle centered" value="centered">
                   Centered
                 </ToggleGroupItem>
-                <ToggleGroupItem value="full-width" aria-label="Toggle full-width">
+                <ToggleGroupItem aria-label="Toggle full-width" value="full-width">
                   Full Width
                 </ToggleGroupItem>
               </ToggleGroup>
@@ -195,16 +207,16 @@ export function LayoutControls() {
             <div className="space-y-1">
               <Label className="font-medium text-xs">Navbar Behavior</Label>
               <ToggleGroup
+                onValueChange={onNavbarStyleChange}
                 size="sm"
-                variant="outline"
                 type="single"
                 value={navbarStyle}
-                onValueChange={onNavbarStyleChange}
+                variant="outline"
               >
-                <ToggleGroupItem value="sticky" aria-label="Toggle sticky">
+                <ToggleGroupItem aria-label="Toggle sticky" value="sticky">
                   Sticky
                 </ToggleGroupItem>
-                <ToggleGroupItem value="scroll" aria-label="Toggle scroll">
+                <ToggleGroupItem aria-label="Toggle scroll" value="scroll">
                   Scroll
                 </ToggleGroupItem>
               </ToggleGroup>
@@ -213,19 +225,19 @@ export function LayoutControls() {
             <div className="space-y-1">
               <Label className="font-medium text-xs">Sidebar Style</Label>
               <ToggleGroup
+                onValueChange={onSidebarStyleChange}
                 size="sm"
-                variant="outline"
                 type="single"
                 value={variant}
-                onValueChange={onSidebarStyleChange}
+                variant="outline"
               >
-                <ToggleGroupItem value="inset" aria-label="Toggle inset">
+                <ToggleGroupItem aria-label="Toggle inset" value="inset">
                   Inset
                 </ToggleGroupItem>
-                <ToggleGroupItem value="sidebar" aria-label="Toggle sidebar">
+                <ToggleGroupItem aria-label="Toggle sidebar" value="sidebar">
                   Sidebar
                 </ToggleGroupItem>
-                <ToggleGroupItem value="floating" aria-label="Toggle floating">
+                <ToggleGroupItem aria-label="Toggle floating" value="floating">
                   Floating
                 </ToggleGroupItem>
               </ToggleGroup>
@@ -234,22 +246,22 @@ export function LayoutControls() {
             <div className="space-y-1">
               <Label className="font-medium text-xs">Sidebar Collapse Mode</Label>
               <ToggleGroup
+                onValueChange={onSidebarCollapseModeChange}
                 size="sm"
-                variant="outline"
                 type="single"
                 value={collapsible}
-                onValueChange={onSidebarCollapseModeChange}
+                variant="outline"
               >
-                <ToggleGroupItem value="icon" aria-label="Toggle icon">
+                <ToggleGroupItem aria-label="Toggle icon" value="icon">
                   Icon
                 </ToggleGroupItem>
-                <ToggleGroupItem value="offcanvas" aria-label="Toggle offcanvas">
+                <ToggleGroupItem aria-label="Toggle offcanvas" value="offcanvas">
                   OffCanvas
                 </ToggleGroupItem>
               </ToggleGroup>
             </div>
 
-            <Button type="button" size="sm" variant="outline" className="w-full text-xs" onClick={handleRestore}>
+            <Button className="w-full text-xs" onClick={handleRestore} size="sm" type="button" variant="outline">
               Restore Defaults
             </Button>
           </div>

@@ -20,28 +20,28 @@ import {
 } from "lucide-react";
 
 export interface NavSubItem {
+  comingSoon?: boolean;
+  icon?: LucideIcon;
+  isNew?: boolean;
+  newTab?: boolean;
   title: string;
   url: string;
-  icon?: LucideIcon;
-  comingSoon?: boolean;
-  newTab?: boolean;
-  isNew?: boolean;
 }
 
 export interface NavMainItem {
+  comingSoon?: boolean;
+  icon?: LucideIcon;
+  isNew?: boolean;
+  newTab?: boolean;
+  subItems?: NavSubItem[];
   title: string;
   url: string;
-  icon?: LucideIcon;
-  subItems?: NavSubItem[];
-  comingSoon?: boolean;
-  newTab?: boolean;
-  isNew?: boolean;
 }
 
 export interface NavGroup {
   id: number;
-  label?: string;
   items: NavMainItem[];
+  label?: string;
 }
 
 export const sidebarItems: NavGroup[] = [

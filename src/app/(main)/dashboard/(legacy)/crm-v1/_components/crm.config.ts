@@ -50,7 +50,7 @@ export const revenueChartData = [
   { month: "Feb 2025", revenue: 8400 },
   { month: "Mar 2025", revenue: 8950 },
   { month: "Apr 2025", revenue: 9700 },
-  { month: "May 2025", revenue: 11200 },
+  { month: "May 2025", revenue: 11_200 },
   { month: "Jun 2025", revenue: 9500 },
 ];
 
@@ -96,12 +96,12 @@ export const leadsBySourceChartConfig = {
 } as ChartConfig;
 
 export const projectRevenueChartData = [
-  { name: "MVP Development", actual: 82000, target: 90000 },
-  { name: "Consultation", actual: 48000, target: 65000 },
-  { name: "Framer Sites", actual: 34000, target: 45000 },
-  { name: "DevOps Support", actual: 77000, target: 90000 },
-  { name: "LLM Training", actual: 68000, target: 80000 },
-  { name: "Product Launch", actual: 52000, target: 70000 },
+  { name: "MVP Development", actual: 82_000, target: 90_000 },
+  { name: "Consultation", actual: 48_000, target: 65_000 },
+  { name: "Framer Sites", actual: 34_000, target: 45_000 },
+  { name: "DevOps Support", actual: 77_000, target: 90_000 },
+  { name: "LLM Training", actual: 68_000, target: 80_000 },
+  { name: "Product Launch", actual: 52_000, target: 70_000 },
 ].map((row) => ({
   ...row,
   remaining: Math.max(0, row.target - row.actual),
@@ -142,28 +142,28 @@ export const salesPipelineChartConfig = {
 export const regionSalesData = [
   {
     region: "North America",
-    sales: 37800,
+    sales: 37_800,
     percentage: 31,
     growth: "-3.2%",
     isPositive: false,
   },
   {
     region: "Europe",
-    sales: 40100,
+    sales: 40_100,
     percentage: 34,
     growth: "+9.4%",
     isPositive: true,
   },
   {
     region: "Asia Pacific",
-    sales: 30950,
+    sales: 30_950,
     percentage: 26,
     growth: "+12.8%",
     isPositive: true,
   },
   {
     region: "Latin America",
-    sales: 12200,
+    sales: 12_200,
     percentage: 7,
     growth: "-1.7%",
     isPositive: false,

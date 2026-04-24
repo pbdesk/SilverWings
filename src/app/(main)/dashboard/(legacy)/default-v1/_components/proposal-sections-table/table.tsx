@@ -1,7 +1,7 @@
 "use client";
 "use no memo";
 
-import * as React from "react";
+import React from "react";
 
 import {
   closestCenter,
@@ -120,16 +120,16 @@ export function ProposalSectionsTable({ data: initialData }: { data: ProposalSec
 
   return (
     <Tabs
-      value={activeView}
-      onValueChange={(value) => setActiveView(value as ViewOption)}
       className="w-full flex-col justify-start gap-6"
+      onValueChange={(value) => setActiveView(value as ViewOption)}
+      value={activeView}
     >
       <div className="flex items-center justify-between">
-        <Label htmlFor="view-selector" className="sr-only">
+        <Label className="sr-only" htmlFor="view-selector">
           View
         </Label>
-        <Select value={activeView} onValueChange={(value) => setActiveView(value as ViewOption)}>
-          <SelectTrigger className="flex @4xl/main:hidden w-fit" size="sm" id="view-selector">
+        <Select onValueChange={(value) => setActiveView(value as ViewOption)} value={activeView}>
+          <SelectTrigger className="flex @4xl/main:hidden w-fit" id="view-selector" size="sm">
             <SelectValue placeholder="Select a view" />
           </SelectTrigger>
           <SelectContent>
@@ -155,7 +155,7 @@ export function ProposalSectionsTable({ data: initialData }: { data: ProposalSec
         <div className="flex items-center gap-2">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="outline" size="sm">
+              <Button size="sm" variant="outline">
                 <Settings2 data-icon="inline-start" />
                 View
                 <ChevronDownIcon data-icon="inline-end" />
@@ -169,9 +169,9 @@ export function ProposalSectionsTable({ data: initialData }: { data: ProposalSec
                 .filter((column) => typeof column.accessorFn !== "undefined" && column.getCanHide())
                 .map((column) => (
                   <DropdownMenuCheckboxItem
-                    key={column.id}
-                    className="capitalize"
                     checked={column.getIsVisible()}
+                    className="capitalize"
+                    key={column.id}
                     onCheckedChange={(value) => column.toggleVisibility(!!value)}
                   >
                     {column.id}
@@ -179,27 +179,27 @@ export function ProposalSectionsTable({ data: initialData }: { data: ProposalSec
                 ))}
             </DropdownMenuContent>
           </DropdownMenu>
-          <Button variant="outline" size="sm">
+          <Button size="sm" variant="outline">
             <PlusIcon data-icon="inline-start" />
             <span className="hidden lg:inline">Add Section</span>
           </Button>
         </div>
       </div>
-      <TabsContent value="outline" className="relative flex flex-col gap-4 overflow-auto">
+      <TabsContent className="relative flex flex-col gap-4 overflow-auto" value="outline">
         <div className="overflow-hidden rounded-lg border">
           <DndContext
             collisionDetection={closestCenter}
+            id={sortableId}
             modifiers={[restrictToVerticalAxis]}
             onDragEnd={handleDragEnd}
             sensors={sensors}
-            id={sortableId}
           >
             <Table>
               <TableHeader className="sticky top-0 z-10 bg-muted">
                 {table.getHeaderGroups().map((headerGroup) => (
                   <TableRow key={headerGroup.id}>
                     {headerGroup.headers.map((header) => (
-                      <TableHead key={header.id} colSpan={header.colSpan}>
+                      <TableHead colSpan={header.colSpan} key={header.id}>
                         {header.isPlaceholder ? null : flexRender(header.column.columnDef.header, header.getContext())}
                       </TableHead>
                     ))}
@@ -215,7 +215,7 @@ export function ProposalSectionsTable({ data: initialData }: { data: ProposalSec
                   </SortableContext>
                 ) : (
                   <TableRow>
-                    <TableCell colSpan={table.getVisibleLeafColumns().length} className="h-24 text-center">
+                    <TableCell className="h-24 text-center" colSpan={table.getVisibleLeafColumns().length}>
                       No results.
                     </TableCell>
                   </TableRow>
@@ -231,16 +231,16 @@ export function ProposalSectionsTable({ data: initialData }: { data: ProposalSec
           </div>
           <div className="flex w-full items-center gap-8 lg:w-fit">
             <div className="hidden items-center gap-2 lg:flex">
-              <Label htmlFor="rows-per-page" className="font-medium text-sm">
+              <Label className="font-medium text-sm" htmlFor="rows-per-page">
                 Rows per page
               </Label>
               <Select
-                value={`${table.getState().pagination.pageSize}`}
                 onValueChange={(value) => {
                   table.setPageSize(Number(value));
                 }}
+                value={`${table.getState().pagination.pageSize}`}
               >
-                <SelectTrigger size="sm" className="w-20" id="rows-per-page">
+                <SelectTrigger className="w-20" id="rows-per-page" size="sm">
                   <SelectValue placeholder={table.getState().pagination.pageSize} />
                 </SelectTrigger>
                 <SelectContent side="top">
@@ -259,40 +259,40 @@ export function ProposalSectionsTable({ data: initialData }: { data: ProposalSec
             </div>
             <div className="ml-auto flex items-center gap-2 lg:ml-0">
               <Button
-                variant="outline"
                 className="hidden h-8 w-8 p-0 lg:flex"
-                onClick={() => table.setPageIndex(0)}
                 disabled={!table.getCanPreviousPage()}
+                onClick={() => table.setPageIndex(0)}
+                variant="outline"
               >
                 <span className="sr-only">Go to first page</span>
                 <ChevronsLeftIcon />
               </Button>
               <Button
-                variant="outline"
                 className="size-8"
-                size="icon"
-                onClick={() => table.previousPage()}
                 disabled={!table.getCanPreviousPage()}
+                onClick={() => table.previousPage()}
+                size="icon"
+                variant="outline"
               >
                 <span className="sr-only">Go to previous page</span>
                 <ChevronLeftIcon />
               </Button>
               <Button
-                variant="outline"
                 className="size-8"
-                size="icon"
-                onClick={() => table.nextPage()}
                 disabled={!table.getCanNextPage()}
+                onClick={() => table.nextPage()}
+                size="icon"
+                variant="outline"
               >
                 <span className="sr-only">Go to next page</span>
                 <ChevronRightIcon />
               </Button>
               <Button
-                variant="outline"
                 className="hidden size-8 lg:flex"
-                size="icon"
-                onClick={() => table.setPageIndex(table.getPageCount() - 1)}
                 disabled={!table.getCanNextPage()}
+                onClick={() => table.setPageIndex(table.getPageCount() - 1)}
+                size="icon"
+                variant="outline"
               >
                 <span className="sr-only">Go to last page</span>
                 <ChevronsRightIcon />
@@ -301,13 +301,13 @@ export function ProposalSectionsTable({ data: initialData }: { data: ProposalSec
           </div>
         </div>
       </TabsContent>
-      <TabsContent value="past-performance" className="flex flex-col px-4 lg:px-6">
+      <TabsContent className="flex flex-col px-4 lg:px-6" value="past-performance">
         <div className="aspect-video w-full flex-1 rounded-lg border border-dashed" />
       </TabsContent>
-      <TabsContent value="key-personnel" className="flex flex-col px-4 lg:px-6">
+      <TabsContent className="flex flex-col px-4 lg:px-6" value="key-personnel">
         <div className="aspect-video w-full flex-1 rounded-lg border border-dashed" />
       </TabsContent>
-      <TabsContent value="focus-documents" className="flex flex-col px-4 lg:px-6">
+      <TabsContent className="flex flex-col px-4 lg:px-6" value="focus-documents">
         <div className="aspect-video w-full flex-1 rounded-lg border border-dashed" />
       </TabsContent>
     </Tabs>

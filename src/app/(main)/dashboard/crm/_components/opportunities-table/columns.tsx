@@ -36,16 +36,16 @@ export const opportunitiesColumns: ColumnDef<OpportunityRow>[] = [
     id: "select",
     header: ({ table }) => (
       <Checkbox
+        aria-label="Select all opportunities"
         checked={table.getIsAllPageRowsSelected() || (table.getIsSomePageRowsSelected() && "indeterminate")}
         onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
-        aria-label="Select all opportunities"
       />
     ),
     cell: ({ row }) => (
       <Checkbox
+        aria-label={`Select ${row.original.account}`}
         checked={row.getIsSelected()}
         onCheckedChange={(value) => row.toggleSelected(!!value)}
-        aria-label={`Select ${row.original.account}`}
       />
     ),
     enableHiding: false,
@@ -65,7 +65,7 @@ export const opportunitiesColumns: ColumnDef<OpportunityRow>[] = [
     accessorKey: "stage",
     header: "Stage",
     cell: ({ row }) => (
-      <Badge variant="outline" className="rounded-full px-2.5">
+      <Badge className="rounded-full px-2.5" variant="outline">
         {row.original.stage}
       </Badge>
     ),
@@ -84,11 +84,11 @@ export const opportunitiesColumns: ColumnDef<OpportunityRow>[] = [
         <span className="sr-only">{row.original.health}</span>
         {healthStripSlots.map((slot) => (
           <div
-            key={`${row.original.id}-${slot.id}`}
             className={cn(
               "h-5 w-1 rounded-full",
               slot.threshold <= getHealthScore(row.original.health) ? "bg-green-500/85" : "bg-green-500/15",
             )}
+            key={`${row.original.id}-${slot.id}`}
           />
         ))}
       </div>
@@ -106,9 +106,9 @@ export const opportunitiesColumns: ColumnDef<OpportunityRow>[] = [
     cell: () => (
       <div className="text-right">
         <Button
-          variant="ghost"
-          size="icon"
           className="size-8 rounded-full text-muted-foreground hover:bg-transparent focus-visible:bg-transparent"
+          size="icon"
+          variant="ghost"
         >
           <Pencil />
           <span className="sr-only">Edit opportunity</span>

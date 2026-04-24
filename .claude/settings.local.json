@@ -15,7 +15,9 @@
       "Bash(echo \"---exit:$?\")",
       "Bash(git -C /Users/pinal.bhatt/workstation/pbdesk/SilverWings status --short)",
       "Bash(git -C /Users/pinal.bhatt/workstation/pbdesk/SilverWings diff --stat src/lib/preferences/theme.ts)",
-      "Bash(git -C /Users/pinal.bhatt/workstation/pbdesk/SilverWings diff src/lib/preferences/theme.ts)"
+      "Bash(git -C /Users/pinal.bhatt/workstation/pbdesk/SilverWings diff src/lib/preferences/theme.ts)",
+      "Bash(git config *)",
+      "Bash(xargs sed *)"
     ]
   }
 }

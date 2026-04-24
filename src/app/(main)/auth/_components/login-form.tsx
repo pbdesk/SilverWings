@@ -37,7 +37,7 @@ export function LoginForm() {
   };
 
   return (
-    <form noValidate onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col gap-4">
+    <form className="flex flex-col gap-4" noValidate onSubmit={form.handleSubmit(onSubmit)}>
       <FieldGroup className="gap-4">
         <Controller
           control={form.control}
@@ -47,11 +47,11 @@ export function LoginForm() {
               <FieldLabel htmlFor="login-email">Email Address</FieldLabel>
               <Input
                 {...field}
-                id="login-email"
-                type="email"
-                placeholder="you@example.com"
-                autoComplete="email"
                 aria-invalid={fieldState.invalid}
+                autoComplete="email"
+                id="login-email"
+                placeholder="you@example.com"
+                type="email"
               />
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </Field>
@@ -65,11 +65,11 @@ export function LoginForm() {
               <FieldLabel htmlFor="login-password">Password</FieldLabel>
               <Input
                 {...field}
-                id="login-password"
-                type="password"
-                placeholder="••••••••"
-                autoComplete="current-password"
                 aria-invalid={fieldState.invalid}
+                autoComplete="current-password"
+                id="login-password"
+                placeholder="••••••••"
+                type="password"
               />
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </Field>
@@ -79,16 +79,16 @@ export function LoginForm() {
           control={form.control}
           name="remember"
           render={({ field, fieldState }) => (
-            <Field orientation="horizontal" data-invalid={fieldState.invalid}>
+            <Field data-invalid={fieldState.invalid} orientation="horizontal">
               <Checkbox
+                aria-invalid={fieldState.invalid}
+                checked={field.value}
                 id="login-remember"
                 name={field.name}
-                checked={field.value}
                 onCheckedChange={(checked) => field.onChange(Boolean(checked))}
-                aria-invalid={fieldState.invalid}
               />
               <FieldContent>
-                <FieldLabel htmlFor="login-remember" className="font-normal">
+                <FieldLabel className="font-normal" htmlFor="login-remember">
                   Remember me for 30 days
                 </FieldLabel>
                 {fieldState.invalid && <FieldError errors={[fieldState.error]} />}

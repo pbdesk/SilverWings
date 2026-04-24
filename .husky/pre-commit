@@ -1,3 +1,0 @@
-bun run generate:presets
-git add src/lib/preferences/theme.ts
-bunx lint-staged

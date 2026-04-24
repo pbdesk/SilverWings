@@ -45,7 +45,7 @@ export function CashFlowOverview() {
         <CardDescription>Monthly income and expenses with net cash impact.</CardDescription>
         <CardAction>
           <Select defaultValue="this-year">
-            <SelectTrigger size="sm" className="w-37">
+            <SelectTrigger className="w-37" size="sm">
               <SelectValue placeholder="Select period" />
             </SelectTrigger>
             <SelectContent>
@@ -71,7 +71,7 @@ export function CashFlowOverview() {
               <p className="font-medium tabular-nums">{formatCurrency(totalIncome, { noDecimals: true })}</p>
             </div>
           </div>
-          <Separator orientation="vertical" className="h-auto! self-stretch" />
+          <Separator className="h-auto! self-stretch" orientation="vertical" />
           <div className="flex flex-1 items-center justify-center gap-2">
             <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-chart-2">
               <ArrowUpRight className="size-6 stroke-background" />
@@ -85,28 +85,28 @@ export function CashFlowOverview() {
         <Separator />
         <ChartContainer className="max-h-72 w-full" config={chartConfig}>
           <BarChart
-            stackOffset="sign"
-            margin={{ left: -25, right: 0, top: 25, bottom: 0 }}
             accessibilityLayer
             data={chartData}
+            margin={{ left: -25, right: 0, top: 25, bottom: 0 }}
+            stackOffset="sign"
           >
             <CartesianGrid vertical={false} />
-            <XAxis dataKey="month" tickLine={false} tickMargin={10} axisLine={false} />
+            <XAxis axisLine={false} dataKey="month" tickLine={false} tickMargin={10} />
             <YAxis
               axisLine={false}
-              tickLine={false}
-              tickMargin={8}
               tickFormatter={(value) => {
                 const abs = Math.abs(value);
                 const formatted = abs >= 1000 ? `${abs / 1000}k` : `${abs}`;
                 return value < 0 ? `-${formatted}` : formatted;
               }}
+              tickLine={false}
+              tickMargin={8}
               ticks={[-8000, -4000, 0, 4000, 8000]}
             />
             <ChartTooltip content={<ChartTooltipContent hideLabel />} />
-            <ReferenceLine y={0} stroke="var(--border)" />
-            <Bar dataKey="income" stackId="a" fill={chartConfig.income.color} radius={[4, 4, 0, 0]} />
-            <Bar dataKey="expenses" stackId="a" fill={chartConfig.expenses.color} radius={[4, 4, 0, 0]} />
+            <ReferenceLine stroke="var(--border)" y={0} />
+            <Bar dataKey="income" fill={chartConfig.income.color} radius={[4, 4, 0, 0]} stackId="a" />
+            <Bar dataKey="expenses" fill={chartConfig.expenses.color} radius={[4, 4, 0, 0]} stackId="a" />
           </BarChart>
         </ChartContainer>
       </CardContent>

@@ -28,17 +28,17 @@ export function OverviewCards() {
         </CardHeader>
         <CardContent className="size-full">
           <ChartContainer className="size-full min-h-24" config={leadsChartConfig}>
-            <BarChart accessibilityLayer data={leadsChartData} barSize={8}>
-              <XAxis dataKey="date" tickLine={false} tickMargin={10} axisLine={false} hide />
+            <BarChart accessibilityLayer barSize={8} data={leadsChartData}>
+              <XAxis axisLine={false} dataKey="date" hide tickLine={false} tickMargin={10} />
               <ChartTooltip content={<ChartTooltipContent labelFormatter={(label) => `${lastMonth}: ${label}`} />} />
               <Bar
                 background={{ fill: "var(--color-background)", radius: 4, opacity: 0.07 }}
                 dataKey="newLeads"
-                stackId="a"
                 fill="var(--color-newLeads)"
                 radius={[0, 0, 0, 0]}
+                stackId="a"
               />
-              <Bar dataKey="disqualified" stackId="a" fill="var(--color-disqualified)" radius={[4, 4, 0, 0]} />
+              <Bar dataKey="disqualified" fill="var(--color-disqualified)" radius={[4, 4, 0, 0]} stackId="a" />
             </BarChart>
           </ChartContainer>
         </CardContent>
@@ -63,9 +63,9 @@ export function OverviewCards() {
                 top: 5,
               }}
             >
-              <XAxis dataKey="date" tickLine={false} tickMargin={10} axisLine={false} hide />
+              <XAxis axisLine={false} dataKey="date" hide tickLine={false} tickMargin={10} />
               <ChartTooltip
-                content={<ChartTooltipContent labelFormatter={(label) => `${lastMonth}: ${label}`} hideIndicator />}
+                content={<ChartTooltipContent hideIndicator labelFormatter={(label) => `${lastMonth}: ${label}`} />}
               />
               <Area
                 dataKey="proposalsSent"
@@ -118,7 +118,7 @@ export function OverviewCards() {
           <CardDescription>Year to Date (YTD)</CardDescription>
         </CardHeader>
         <CardContent>
-          <ChartContainer config={revenueChartConfig} className="h-24 w-full">
+          <ChartContainer className="h-24 w-full" config={revenueChartConfig}>
             <LineChart
               data={revenueChartData}
               margin={{
@@ -128,16 +128,16 @@ export function OverviewCards() {
                 bottom: 0,
               }}
             >
-              <XAxis dataKey="month" tickLine={false} tickMargin={10} axisLine={false} hide />
+              <XAxis axisLine={false} dataKey="month" hide tickLine={false} tickMargin={10} />
               <ChartTooltip content={<ChartTooltipContent />} />
               <Line
-                type="monotone"
-                strokeWidth={2}
-                dataKey="revenue"
-                stroke="var(--color-revenue)"
                 activeDot={{
                   r: 6,
                 }}
+                dataKey="revenue"
+                stroke="var(--color-revenue)"
+                strokeWidth={2}
+                type="monotone"
               />
             </LineChart>
           </ChartContainer>

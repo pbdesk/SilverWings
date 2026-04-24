@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import React from "react";
 
 import {
   type ColumnDef,
@@ -19,19 +19,19 @@ import { cn, formatCurrency } from "@/lib/utils";
 
 type LedgerPriority = "Escalate" | "Coach" | "Reforecast" | null;
 
-type LedgerRow = {
-  id: number;
+interface LedgerRow {
   account: string;
-  dealId: string;
-  stage: string;
   blocker: string;
-  owner: string;
-  idleDays: number;
   closeVariance: string;
-  priority: LedgerPriority;
+  dealId: string;
+  id: number;
+  idleDays: number;
   nextAction: string;
+  owner: string;
+  priority: LedgerPriority;
   riskScore: number;
-};
+  stage: string;
+}
 
 const LEDGER_ROWS: LedgerRow[] = [
   {
@@ -211,7 +211,7 @@ const ledgerColumns: ColumnDef<LedgerRow>[] = [
     cell: ({ row }) => (
       <div className="flex max-w-64 flex-col gap-1 whitespace-normal">
         {row.original.priority ? (
-          <Badge variant="outline" className={cn("text-[10px] uppercase", priorityTone[row.original.priority])}>
+          <Badge className={cn("text-[10px] uppercase", priorityTone[row.original.priority])} variant="outline">
             {row.original.priority}
           </Badge>
         ) : null}
@@ -224,10 +224,10 @@ const ledgerColumns: ColumnDef<LedgerRow>[] = [
     header: ({ column }) => (
       <div className="flex justify-end">
         <Button
-          variant="ghost"
-          size="sm"
           className="-mr-2 h-8 px-2 text-xs"
           onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+          size="sm"
+          variant="ghost"
         >
           Risk Ladder
         </Button>
@@ -236,7 +236,6 @@ const ledgerColumns: ColumnDef<LedgerRow>[] = [
     cell: ({ row }) => (
       <div className="flex justify-end">
         <Badge
-          variant="outline"
           className={cn(
             "min-w-12 justify-center font-medium tabular-nums",
             row.original.riskScore >= 80 && "border-destructive/35 bg-destructive/10 text-destructive",
@@ -244,6 +243,7 @@ const ledgerColumns: ColumnDef<LedgerRow>[] = [
               row.original.riskScore < 80 &&
               "border-amber-500/35 bg-amber-500/10 text-amber-700",
           )}
+          variant="outline"
         >
           {row.original.riskScore}
         </Badge>
@@ -271,7 +271,7 @@ export function ActionsRiskLedger() {
         <CardTitle>Revenue Risk Ledger</CardTitle>
         <CardDescription>Accounts under pressure with blocker, next action, and owner responsibility.</CardDescription>
         <CardAction>
-          <Badge variant="outline" className="font-medium tabular-nums">
+          <Badge className="font-medium tabular-nums" variant="outline">
             {LEDGER_ROWS.length} Accounts
           </Badge>
         </CardAction>
@@ -279,13 +279,13 @@ export function ActionsRiskLedger() {
 
       <CardContent className="space-y-4">
         <div className="grid gap-3 rounded-lg border bg-muted/20 p-3 text-sm sm:grid-cols-4 sm:divide-x sm:divide-border/60">
-          <LedgerStat label="Critical accounts" value="1" detail="Risk Ladder >= 80 (current window)" />
-          <LedgerStat label="Escalations due" value="1" detail="Next 7 days" />
-          <LedgerStat label="Median inactivity" value="31d" detail="Current filter window" />
+          <LedgerStat detail="Risk Ladder >= 80 (current window)" label="Critical accounts" value="1" />
+          <LedgerStat detail="Next 7 days" label="Escalations due" value="1" />
+          <LedgerStat detail="Current filter window" label="Median inactivity" value="31d" />
           <LedgerStat
-            label="Overdue revenue"
-            value={formatCurrency(1084000, { noDecimals: true })}
             detail="Close date already exceeded"
+            label="Overdue revenue"
+            value={formatCurrency(1_084_000, { noDecimals: true })}
           />
         </div>
 

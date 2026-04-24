@@ -22,14 +22,14 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
     PREFERENCE_DEFAULTS;
   return (
     <html
-      lang="en"
+      data-content-layout={content_layout}
+      data-font={font}
+      data-navbar-style={navbar_style}
+      data-sidebar-collapsible={sidebar_collapsible}
+      data-sidebar-variant={sidebar_variant}
       data-theme-mode={theme_mode}
       data-theme-preset={theme_preset}
-      data-content-layout={content_layout}
-      data-navbar-style={navbar_style}
-      data-sidebar-variant={sidebar_variant}
-      data-sidebar-collapsible={sidebar_collapsible}
-      data-font={font}
+      lang="en"
       suppressHydrationWarning
     >
       <head>
@@ -39,11 +39,11 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
       <body className={`${fontVars} min-h-screen antialiased`}>
         <TooltipProvider>
           <PreferencesStoreProvider
+            contentLayout={content_layout}
+            font={font}
+            navbarStyle={navbar_style}
             themeMode={theme_mode}
             themePreset={theme_preset}
-            contentLayout={content_layout}
-            navbarStyle={navbar_style}
-            font={font}
           >
             {children}
             <Toaster />

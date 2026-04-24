@@ -12,16 +12,16 @@ export function ThemeSwitcher() {
   const themeMode = usePreferencesStore((s) => s.themeMode);
   const setThemeMode = usePreferencesStore((s) => s.setThemeMode);
 
-  const cycleTheme = () => {
+  const cycleTheme = async () => {
     const currentIndex = THEME_CYCLE.indexOf(themeMode);
     const nextTheme = THEME_CYCLE[(currentIndex + 1) % THEME_CYCLE.length];
 
     setThemeMode(nextTheme);
-    void persistPreference("theme_mode", nextTheme);
+    await persistPreference("theme_mode", nextTheme);
   };
 
   return (
-    <Button size="icon" onClick={cycleTheme} aria-label={`Current theme: ${themeMode}. Click to cycle themes`}>
+    <Button aria-label={`Current theme: ${themeMode}. Click to cycle themes`} onClick={cycleTheme} size="icon">
       {/* SYSTEM */}
       <Monitor className="hidden [html[data-theme-mode=system]_&]:block" />
 

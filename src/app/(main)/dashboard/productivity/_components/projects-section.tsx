@@ -63,7 +63,7 @@ export function ProjectsSection() {
 
       <div className="grid gap-4 md:grid-cols-3">
         {projects.map((project) => (
-          <Card key={project.title} className="shadow-xs">
+          <Card className="shadow-xs" key={project.title}>
             <CardHeader>
               <CardTitle>
                 <div className="flex items-center gap-2">
@@ -79,7 +79,7 @@ export function ProjectsSection() {
               <div className="flex flex-col gap-1">
                 <div className="text-sm leading-none">{project.description}</div>
                 <div className="flex items-center gap-3">
-                  <Progress value={project.progress} className="h-2" />
+                  <Progress className="h-2" value={project.progress} />
                   <span className="shrink-0 text-sm">{project.progress}%</span>
                 </div>
               </div>

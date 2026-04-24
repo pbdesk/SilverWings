@@ -24,18 +24,18 @@ export const recentLeadsColumns: ColumnDef<RecentLeadRow>[] = [
     header: ({ table }) => (
       <div className="flex items-center justify-center">
         <Checkbox
+          aria-label="Select all"
           checked={table.getIsAllPageRowsSelected() || (table.getIsSomePageRowsSelected() && "indeterminate")}
           onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
-          aria-label="Select all"
         />
       </div>
     ),
     cell: ({ row }) => (
       <div className="flex items-center justify-center">
         <Checkbox
+          aria-label="Select row"
           checked={row.getIsSelected()}
           onCheckedChange={(value) => row.toggleSelected(!!value)}
-          aria-label="Select row"
         />
       </div>
     ),
@@ -78,7 +78,7 @@ export const recentLeadsColumns: ColumnDef<RecentLeadRow>[] = [
     cell: () => (
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="ghost" size="icon" className="flex size-8 text-muted-foreground">
+          <Button className="flex size-8 text-muted-foreground" size="icon" variant="ghost">
             <EllipsisVertical />
             <span className="sr-only">Open menu</span>
           </Button>

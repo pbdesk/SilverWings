@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import React from "react";
 
 import { startOfMonth, startOfToday } from "date-fns";
 import { enGB } from "date-fns/locale";
@@ -17,14 +17,14 @@ export function CalendarPanel() {
     <Card className="w-full" size="sm">
       <CardContent>
         <Calendar
-          mode="single"
-          selected={date}
-          onSelect={setDate}
-          month={currentMonth}
-          onMonthChange={setCurrentMonth}
+          className="w-full p-0"
           fixedWeeks
           locale={enGB}
-          className="w-full p-0"
+          mode="single"
+          month={currentMonth}
+          onMonthChange={setCurrentMonth}
+          onSelect={setDate}
+          selected={date}
         />
       </CardContent>
     </Card>

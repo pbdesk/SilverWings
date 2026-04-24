@@ -5,26 +5,26 @@ import type { ContentLayout, NavbarStyle, SidebarCollapsible, SidebarVariant } f
 import { PREFERENCE_DEFAULTS } from "@/lib/preferences/preferences-config";
 import type { ResolvedThemeMode, ThemeMode, ThemePreset } from "@/lib/preferences/theme";
 
-export type PreferencesState = {
-  themeMode: ThemeMode;
-  resolvedThemeMode: ResolvedThemeMode;
-  themePreset: ThemePreset;
-  font: FontKey;
+export interface PreferencesState {
   contentLayout: ContentLayout;
-  navbarStyle: NavbarStyle;
-  sidebarVariant: SidebarVariant;
-  sidebarCollapsible: SidebarCollapsible;
-  setThemeMode: (mode: ThemeMode) => void;
-  setResolvedThemeMode: (mode: ResolvedThemeMode) => void;
-  setThemePreset: (preset: ThemePreset) => void;
-  setFont: (font: FontKey) => void;
-  setContentLayout: (layout: ContentLayout) => void;
-  setNavbarStyle: (style: NavbarStyle) => void;
-  setSidebarVariant: (variant: SidebarVariant) => void;
-  setSidebarCollapsible: (mode: SidebarCollapsible) => void;
+  font: FontKey;
   isSynced: boolean;
+  navbarStyle: NavbarStyle;
+  resolvedThemeMode: ResolvedThemeMode;
+  setContentLayout: (layout: ContentLayout) => void;
+  setFont: (font: FontKey) => void;
   setIsSynced: (val: boolean) => void;
-};
+  setNavbarStyle: (style: NavbarStyle) => void;
+  setResolvedThemeMode: (mode: ResolvedThemeMode) => void;
+  setSidebarCollapsible: (mode: SidebarCollapsible) => void;
+  setSidebarVariant: (variant: SidebarVariant) => void;
+  setThemeMode: (mode: ThemeMode) => void;
+  setThemePreset: (preset: ThemePreset) => void;
+  sidebarCollapsible: SidebarCollapsible;
+  sidebarVariant: SidebarVariant;
+  themeMode: ThemeMode;
+  themePreset: ThemePreset;
+}
 
 export const createPreferencesStore = (init?: Partial<PreferencesState>) =>
   createStore<PreferencesState>()((set) => ({

@@ -5,13 +5,17 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
+const WHITESPACE_RE = /\s+/;
+
 export const getInitials = (str: string): string => {
-  if (typeof str !== "string" || !str.trim()) return "?";
+  if (typeof str !== "string" || !str.trim()) {
+    return "?";
+  }
 
   return (
     str
       .trim()
-      .split(/\s+/)
+      .split(WHITESPACE_RE)
       .filter(Boolean)
       .map((word) => word[0])
       .join("")

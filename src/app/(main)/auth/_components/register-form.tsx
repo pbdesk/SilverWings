@@ -41,7 +41,7 @@ export function RegisterForm() {
   };
 
   return (
-    <form noValidate onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col gap-4">
+    <form className="flex flex-col gap-4" noValidate onSubmit={form.handleSubmit(onSubmit)}>
       <FieldGroup className="gap-4">
         <Controller
           control={form.control}
@@ -51,11 +51,11 @@ export function RegisterForm() {
               <FieldLabel htmlFor="register-email">Email Address</FieldLabel>
               <Input
                 {...field}
-                id="register-email"
-                type="email"
-                placeholder="you@example.com"
-                autoComplete="email"
                 aria-invalid={fieldState.invalid}
+                autoComplete="email"
+                id="register-email"
+                placeholder="you@example.com"
+                type="email"
               />
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </Field>
@@ -69,11 +69,11 @@ export function RegisterForm() {
               <FieldLabel htmlFor="register-password">Password</FieldLabel>
               <Input
                 {...field}
-                id="register-password"
-                type="password"
-                placeholder="••••••••"
-                autoComplete="new-password"
                 aria-invalid={fieldState.invalid}
+                autoComplete="new-password"
+                id="register-password"
+                placeholder="••••••••"
+                type="password"
               />
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </Field>
@@ -87,11 +87,11 @@ export function RegisterForm() {
               <FieldLabel htmlFor="register-confirm-password">Confirm Password</FieldLabel>
               <Input
                 {...field}
-                id="register-confirm-password"
-                type="password"
-                placeholder="••••••••"
-                autoComplete="new-password"
                 aria-invalid={fieldState.invalid}
+                autoComplete="new-password"
+                id="register-confirm-password"
+                placeholder="••••••••"
+                type="password"
               />
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </Field>

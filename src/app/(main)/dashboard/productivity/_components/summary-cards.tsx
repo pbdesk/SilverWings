@@ -12,7 +12,7 @@ export function SummaryCards() {
   return (
     <div className="grid gap-4 md:grid-cols-3">
       {summaryCards.map((item) => (
-        <Card key={item.title} className="shadow-xs">
+        <Card className="shadow-xs" key={item.title}>
           <CardHeader>
             <CardTitle>
               <div className="flex items-center gap-2 text-muted-foreground text-sm">

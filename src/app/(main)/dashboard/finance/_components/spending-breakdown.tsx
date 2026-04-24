@@ -59,8 +59,8 @@ export function SpendingBreakdown() {
 
               return (
                 <div
-                  key={item.key}
                   className="h-full shrink-0 border-background border-l first:border-l-0"
+                  key={item.key}
                   style={{
                     width: `${width}%`,
                     background: `color-mix(in oklch, var(--primary) ${alpha * 100}%, transparent)`,
@@ -78,7 +78,7 @@ export function SpendingBreakdown() {
             const alpha = Math.max(0.35, 1 - index * 0.08);
 
             return (
-              <div key={item.key} className="flex items-center justify-between">
+              <div className="flex items-center justify-between" key={item.key}>
                 <div className="flex items-center gap-2">
                   <div
                     className="size-3 rounded-sm"

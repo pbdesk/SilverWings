@@ -43,58 +43,51 @@ const NavItemExpanded = ({
   item: NavMainItem;
   isActive: (url: string, subItems?: NavMainItem["subItems"]) => boolean;
   isSubmenuOpen: (subItems?: NavMainItem["subItems"]) => boolean;
-}) => {
-  return (
-    <Collapsible key={item.title} asChild defaultOpen={isSubmenuOpen(item.subItems)} className="group/collapsible">
-      <SidebarMenuItem>
-        <CollapsibleTrigger asChild>
-          {item.subItems ? (
-            <SidebarMenuButton
-              disabled={item.comingSoon}
-              isActive={isActive(item.url, item.subItems)}
-              tooltip={item.title}
-            >
+}) => (
+  <Collapsible asChild className="group/collapsible" defaultOpen={isSubmenuOpen(item.subItems)} key={item.title}>
+    <SidebarMenuItem>
+      <CollapsibleTrigger asChild>
+        {item.subItems ? (
+          <SidebarMenuButton
+            disabled={item.comingSoon}
+            isActive={isActive(item.url, item.subItems)}
+            tooltip={item.title}
+          >
+            {item.icon && <item.icon />}
+            <span>{item.title}</span>
+            {item.comingSoon && <IsComingSoon />}
+            <ChevronRight className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
+          </SidebarMenuButton>
+        ) : (
+          <SidebarMenuButton aria-disabled={item.comingSoon} asChild isActive={isActive(item.url)} tooltip={item.title}>
+            <Link href={item.url} prefetch={false} target={item.newTab ? "_blank" : undefined}>
               {item.icon && <item.icon />}
               <span>{item.title}</span>
               {item.comingSoon && <IsComingSoon />}
-              <ChevronRight className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
-            </SidebarMenuButton>
-          ) : (
-            <SidebarMenuButton
-              asChild
-              aria-disabled={item.comingSoon}
-              isActive={isActive(item.url)}
-              tooltip={item.title}
-            >
-              <Link prefetch={false} href={item.url} target={item.newTab ? "_blank" : undefined}>
-                {item.icon && <item.icon />}
-                <span>{item.title}</span>
-                {item.comingSoon && <IsComingSoon />}
-              </Link>
-            </SidebarMenuButton>
-          )}
-        </CollapsibleTrigger>
-        {item.subItems && (
-          <CollapsibleContent>
-            <SidebarMenuSub>
-              {item.subItems.map((subItem) => (
-                <SidebarMenuSubItem key={subItem.title}>
-                  <SidebarMenuSubButton aria-disabled={subItem.comingSoon} isActive={isActive(subItem.url)} asChild>
-                    <Link prefetch={false} href={subItem.url} target={subItem.newTab ? "_blank" : undefined}>
-                      {subItem.icon && <subItem.icon />}
-                      <span>{subItem.title}</span>
-                      {subItem.comingSoon && <IsComingSoon />}
-                    </Link>
-                  </SidebarMenuSubButton>
-                </SidebarMenuSubItem>
-              ))}
-            </SidebarMenuSub>
-          </CollapsibleContent>
+            </Link>
+          </SidebarMenuButton>
         )}
-      </SidebarMenuItem>
-    </Collapsible>
-  );
-};
+      </CollapsibleTrigger>
+      {item.subItems && (
+        <CollapsibleContent>
+          <SidebarMenuSub>
+            {item.subItems.map((subItem) => (
+              <SidebarMenuSubItem key={subItem.title}>
+                <SidebarMenuSubButton aria-disabled={subItem.comingSoon} asChild isActive={isActive(subItem.url)}>
+                  <Link href={subItem.url} prefetch={false} target={subItem.newTab ? "_blank" : undefined}>
+                    {subItem.icon && <subItem.icon />}
+                    <span>{subItem.title}</span>
+                    {subItem.comingSoon && <IsComingSoon />}
+                  </Link>
+                </SidebarMenuSubButton>
+              </SidebarMenuSubItem>
+            ))}
+          </SidebarMenuSub>
+        </CollapsibleContent>
+      )}
+    </SidebarMenuItem>
+  </Collapsible>
+);
 
 const NavItemCollapsed = ({
   item,
@@ -102,44 +95,38 @@ const NavItemCollapsed = ({
 }: {
   item: NavMainItem;
   isActive: (url: string, subItems?: NavMainItem["subItems"]) => boolean;
-}) => {
-  return (
-    <SidebarMenuItem key={item.title}>
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <SidebarMenuButton
-            disabled={item.comingSoon}
-            tooltip={item.title}
-            isActive={isActive(item.url, item.subItems)}
-          >
-            {item.icon && <item.icon />}
-            <span>{item.title}</span>
-            <ChevronRight />
-          </SidebarMenuButton>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent className="w-50 space-y-1" side="right" align="start">
-          {item.subItems?.map((subItem) => (
-            <DropdownMenuItem key={subItem.title} asChild>
-              <SidebarMenuSubButton
-                key={subItem.title}
-                asChild
-                className="focus-visible:ring-0"
-                aria-disabled={subItem.comingSoon}
-                isActive={isActive(subItem.url)}
-              >
-                <Link prefetch={false} href={subItem.url} target={subItem.newTab ? "_blank" : undefined}>
-                  {subItem.icon && <subItem.icon className="[&>svg]:text-sidebar-foreground" />}
-                  <span>{subItem.title}</span>
-                  {subItem.comingSoon && <IsComingSoon />}
-                </Link>
-              </SidebarMenuSubButton>
-            </DropdownMenuItem>
-          ))}
-        </DropdownMenuContent>
-      </DropdownMenu>
-    </SidebarMenuItem>
-  );
-};
+}) => (
+  <SidebarMenuItem key={item.title}>
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <SidebarMenuButton disabled={item.comingSoon} isActive={isActive(item.url, item.subItems)} tooltip={item.title}>
+          {item.icon && <item.icon />}
+          <span>{item.title}</span>
+          <ChevronRight />
+        </SidebarMenuButton>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="start" className="w-50 space-y-1" side="right">
+        {item.subItems?.map((subItem) => (
+          <DropdownMenuItem asChild key={subItem.title}>
+            <SidebarMenuSubButton
+              aria-disabled={subItem.comingSoon}
+              asChild
+              className="focus-visible:ring-0"
+              isActive={isActive(subItem.url)}
+              key={subItem.title}
+            >
+              <Link href={subItem.url} prefetch={false} target={subItem.newTab ? "_blank" : undefined}>
+                {subItem.icon && <subItem.icon className="[&>svg]:text-sidebar-foreground" />}
+                <span>{subItem.title}</span>
+                {subItem.comingSoon && <IsComingSoon />}
+              </Link>
+            </SidebarMenuSubButton>
+          </DropdownMenuItem>
+        ))}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  </SidebarMenuItem>
+);
 
 export function NavMain({ items }: NavMainProps) {
   const path = usePathname();
@@ -152,9 +139,8 @@ export function NavMain({ items }: NavMainProps) {
     return path === url;
   };
 
-  const isSubmenuOpen = (subItems?: NavMainItem["subItems"]) => {
-    return subItems?.some((sub) => path.startsWith(sub.url)) ?? false;
-  };
+  const isSubmenuOpen = (subItems?: NavMainItem["subItems"]) =>
+    subItems?.some((sub) => path.startsWith(sub.url)) ?? false;
 
   return (
     <>
@@ -163,15 +149,15 @@ export function NavMain({ items }: NavMainProps) {
           <SidebarMenu>
             <SidebarMenuItem className="flex items-center gap-2">
               <SidebarMenuButton
-                tooltip="Quick Create"
                 className="min-w-8 bg-primary text-primary-foreground duration-200 ease-linear hover:bg-primary/90 hover:text-primary-foreground active:bg-primary/90 active:text-primary-foreground"
+                tooltip="Quick Create"
               >
                 <PlusCircleIcon />
                 <span>Quick Create</span>
               </SidebarMenuButton>
               <Button
-                size="icon"
                 className="h-9 w-9 shrink-0 group-data-[collapsible=icon]:opacity-0"
+                size="icon"
                 variant="outline"
               >
                 <MailIcon />
@@ -193,12 +179,12 @@ export function NavMain({ items }: NavMainProps) {
                     return (
                       <SidebarMenuItem key={item.title}>
                         <SidebarMenuButton
-                          asChild
                           aria-disabled={item.comingSoon}
-                          tooltip={item.title}
+                          asChild
                           isActive={isItemActive(item.url)}
+                          tooltip={item.title}
                         >
-                          <Link prefetch={false} href={item.url} target={item.newTab ? "_blank" : undefined}>
+                          <Link href={item.url} prefetch={false} target={item.newTab ? "_blank" : undefined}>
                             {item.icon && <item.icon />}
                             <span>{item.title}</span>
                           </Link>
@@ -207,11 +193,11 @@ export function NavMain({ items }: NavMainProps) {
                     );
                   }
                   // Otherwise, render the dropdown as before
-                  return <NavItemCollapsed key={item.title} item={item} isActive={isItemActive} />;
+                  return <NavItemCollapsed isActive={isItemActive} item={item} key={item.title} />;
                 }
                 // Expanded view
                 return (
-                  <NavItemExpanded key={item.title} item={item} isActive={isItemActive} isSubmenuOpen={isSubmenuOpen} />
+                  <NavItemExpanded isActive={isItemActive} isSubmenuOpen={isSubmenuOpen} item={item} key={item.title} />
                 );
               })}
             </SidebarMenu>

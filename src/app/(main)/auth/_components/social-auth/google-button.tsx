@@ -6,8 +6,8 @@ import { cn } from "@/lib/utils";
 
 export function GoogleButton({ className, ...props }: React.ComponentProps<typeof Button>) {
   return (
-    <Button variant="secondary" className={cn(className)} {...props}>
-      <SimpleIcon icon={siGoogle} className="size-4" />
+    <Button className={cn(className)} variant="secondary" {...props}>
+      <SimpleIcon className="size-4" icon={siGoogle} />
       Continue with Google
     </Button>
   );

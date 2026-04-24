@@ -33,7 +33,7 @@ export default function LoginV1() {
             <GoogleButton className="w-full" variant="outline" />
             <p className="text-center text-muted-foreground text-xs">
               Don&apos;t have an account?{" "}
-              <Link prefetch={false} href="register" className="text-primary">
+              <Link className="text-primary" href="register" prefetch={false}>
                 Register
               </Link>
             </p>

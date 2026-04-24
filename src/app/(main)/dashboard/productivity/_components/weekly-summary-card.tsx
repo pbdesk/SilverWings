@@ -8,7 +8,7 @@ export function WeeklySummaryCard() {
       <CardHeader>
         <CardTitle>This Week</CardTitle>
         <CardAction>
-          <Button variant="ghost" size="sm" className="text-muted-foreground">
+          <Button className="text-muted-foreground" size="sm" variant="ghost">
             View all
           </Button>
         </CardAction>
@@ -17,7 +17,7 @@ export function WeeklySummaryCard() {
         <p className="text-muted-foreground">You’re doing great. Keep the momentum going.</p>
         <div className="flex flex-col gap-2">
           <div className="font-medium">4 of 6 goals completed</div>
-          <Progress value={66} className="h-2" />
+          <Progress className="h-2" value={66} />
         </div>
       </CardContent>
     </Card>

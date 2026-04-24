@@ -22,7 +22,7 @@ export function TaskReminders() {
         <CardHeader>
           <CardTitle>Upcoming Meetings</CardTitle>
           <CardAction>
-            <Button variant="outline" size="sm">
+            <Button size="sm" variant="outline">
               <CalendarDays data-icon="inline-start" />
               View Calendar
             </Button>
@@ -83,7 +83,7 @@ export function TaskReminders() {
           </div>
           <div className="flex h-10 w-full items-end gap-0.5">
             {proposalGoalBars.map((bar) => (
-              <div key={bar.id} className="flex flex-1 justify-center">
+              <div className="flex flex-1 justify-center" key={bar.id}>
                 <div
                   className={cn(
                     "h-10 w-1.5 rounded-full",

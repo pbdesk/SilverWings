@@ -20,13 +20,13 @@ const forecastChartConfig = {
   },
 } satisfies ChartConfig;
 
-type TrendPoint = {
-  period: string;
+interface TrendPoint {
   closedWon: number;
-  weightedPipeline: number;
-  target: number;
   deltaLabel?: string;
-};
+  period: string;
+  target: number;
+  weightedPipeline: number;
+}
 
 const CHART_DATA: TrendPoint[] = [
   { period: "W1", closedWon: 68.6, weightedPipeline: 152.4, target: 100 },
@@ -56,73 +56,72 @@ export function DriversForecastTarget() {
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-          <MetricChip label="Attainment" value="72.4%" note="closed won / monthly target" />
-          <MetricChip label="Weighted Pipeline" value="$1,284,000" note="vs $668,000 remaining" />
-          <MetricChip label="Forecast Confidence" value="81.0%" note="volatility-adjusted confidence" />
+          <MetricChip label="Attainment" note="closed won / monthly target" value="72.4%" />
+          <MetricChip label="Weighted Pipeline" note="vs $668,000 remaining" value="$1,284,000" />
+          <MetricChip label="Forecast Confidence" note="volatility-adjusted confidence" value="81.0%" />
         </div>
-        <ChartContainer config={forecastChartConfig} className="h-68 w-full">
+        <ChartContainer className="h-68 w-full" config={forecastChartConfig}>
           <ComposedChart data={chartData} margin={{ left: 4, right: 8, top: 8, bottom: 0 }}>
-            <CartesianGrid vertical={false} stroke="var(--border)" strokeOpacity={0.25} />
-            <XAxis dataKey="period" tickLine={false} axisLine={false} tickMargin={10} />
+            <CartesianGrid stroke="var(--border)" strokeOpacity={0.25} vertical={false} />
+            <XAxis axisLine={false} dataKey="period" tickLine={false} tickMargin={10} />
             <YAxis
+              axisLine={false}
+              domain={[0, "auto"]}
               tickFormatter={(value) => `${Math.round(value)}%`}
               tickLine={false}
-              axisLine={false}
               tickMargin={8}
-              width={44}
-              domain={[0, "auto"]}
               ticks={[0, 50, 100, 150, 200]}
+              width={44}
             />
-            <YAxis yAxisId="pipeline" hide domain={[pipelineMin, pipelineMax]} />
+            <YAxis domain={[pipelineMin, pipelineMax]} hide yAxisId="pipeline" />
             <ChartTooltip
-              cursor={false}
               content={(props) => (
                 <ChartTooltipContent
                   active={props.active}
-                  label={props.label}
                   className="w-48"
+                  label={props.label}
                   payload={(props.payload ?? []).map((item) => ({
                     ...item,
                     value: typeof item.value === "number" ? `${item.value.toFixed(1)}%` : item.value,
                   }))}
                 />
               )}
+              cursor={false}
             />
-            <ReferenceLine y={100} stroke="var(--color-target)" strokeWidth={2} strokeDasharray="6 5" />
+            <ReferenceLine stroke="var(--color-target)" strokeDasharray="6 5" strokeWidth={2} y={100} />
             <Bar
+              barSize={14}
               dataKey="closedWon"
-              name="Closed won"
               fill="var(--color-closedWon)"
               fillOpacity={0.22}
+              name="Closed won"
+              radius={[5, 5, 0, 0]}
               stroke="var(--color-closedWon)"
               strokeOpacity={0.35}
-              radius={[5, 5, 0, 0]}
-              barSize={14}
             >
-              <LabelList dataKey="deltaLabel" position="top" offset={8} fill="var(--color-closedWon)" />
+              <LabelList dataKey="deltaLabel" fill="var(--color-closedWon)" offset={8} position="top" />
             </Bar>
             <Line
-              type="monotone"
-              yAxisId="pipeline"
+              activeDot={false}
               dataKey="weightedPipeline"
-              name="Pipeline vs target"
-              strokeOpacity={0}
-              strokeWidth={0}
-              stroke="var(--color-weightedPipeline)"
-              isAnimationActive={false}
               dot={({ payload, ...props }) => (
                 <Dot
-                  key={`${payload.period}-weighted-pipeline`}
                   cx={props.cx}
                   cy={props.cy}
-                  r={3.5}
                   fill="var(--color-weightedPipeline)"
+                  key={`${payload.period}-weighted-pipeline`}
+                  r={3.5}
                   stroke="var(--color-weightedPipeline)"
-                  strokeWidth={7}
                   strokeOpacity={0.08}
+                  strokeWidth={7}
                 />
               )}
-              activeDot={false}
+              isAnimationActive={false}
+              name="Pipeline vs target"
+              stroke="var(--color-weightedPipeline)"
+              strokeOpacity={0}
+              strokeWidth={0}
+              yAxisId="pipeline"
             />
           </ComposedChart>
         </ChartContainer>

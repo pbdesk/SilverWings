@@ -1,7 +1,7 @@
 "use client";
 "use no memo";
 
-import * as React from "react";
+import React from "react";
 
 import {
   type ColumnFiltersState,
@@ -110,11 +110,21 @@ export function RecentCustomersTable({ data }: { data: RecentCustomerRow[] }) {
   const sortValue = React.useMemo(() => {
     const currentSort = sorting[0];
 
-    if (!currentSort) return "newest";
-    if (currentSort.id === "joined" && currentSort.desc) return "newest";
-    if (currentSort.id === "joined" && !currentSort.desc) return "oldest";
-    if (currentSort.id === "name" && !currentSort.desc) return "name-asc";
-    if (currentSort.id === "name" && currentSort.desc) return "name-desc";
+    if (!currentSort) {
+      return "newest";
+    }
+    if (currentSort.id === "joined" && currentSort.desc) {
+      return "newest";
+    }
+    if (currentSort.id === "joined" && !currentSort.desc) {
+      return "oldest";
+    }
+    if (currentSort.id === "name" && !currentSort.desc) {
+      return "name-asc";
+    }
+    if (currentSort.id === "name" && currentSort.desc) {
+      return "name-desc";
+    }
 
     return "newest";
   }, [sorting]);
@@ -127,28 +137,28 @@ export function RecentCustomersTable({ data }: { data: RecentCustomerRow[] }) {
             <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
             <Input
               className="h-7 rounded-[min(var(--radius-md),12px)] pl-8"
-              placeholder="Search customers..."
-              value={searchQuery}
               onChange={(event) => {
                 table.getColumn("search")?.setFilterValue(event.target.value || undefined);
                 table.setPageIndex(0);
               }}
+              placeholder="Search customers..."
+              value={searchQuery}
             />
           </div>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="outline" size="sm">
+              <Button size="sm" variant="outline">
                 <UsersRound />
                 Status
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent className="w-35" align="start">
+            <DropdownMenuContent align="start" className="w-35">
               <DropdownMenuRadioGroup
-                value={statusFilter}
                 onValueChange={(value) => {
                   table.getColumn("status")?.setFilterValue(value === "all" ? undefined : value);
                   table.setPageIndex(0);
                 }}
+                value={statusFilter}
               >
                 {statusOptions.map((status) => (
                   <DropdownMenuRadioItem key={status.value} value={status.value}>
@@ -160,18 +170,18 @@ export function RecentCustomersTable({ data }: { data: RecentCustomerRow[] }) {
           </DropdownMenu>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="outline" size="sm">
+              <Button size="sm" variant="outline">
                 <CalendarDays />
                 Joined date
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent className="w-40" align="start">
+            <DropdownMenuContent align="start" className="w-40">
               <DropdownMenuRadioGroup
-                value={joinedDateFilter}
                 onValueChange={(value) => {
                   table.getColumn("joinedWindow")?.setFilterValue(value === "all" ? undefined : value);
                   table.setPageIndex(0);
                 }}
+                value={joinedDateFilter}
               >
                 {joinedDateOptions.map((option) => (
                   <DropdownMenuRadioItem key={option.value} value={option.value}>
@@ -185,18 +195,18 @@ export function RecentCustomersTable({ data }: { data: RecentCustomerRow[] }) {
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center xl:w-auto">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="outline" size="sm">
+              <Button size="sm" variant="outline">
                 <CreditCard />
                 Billing
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
               <DropdownMenuRadioGroup
-                value={billingFilter}
                 onValueChange={(value) => {
                   table.getColumn("billing")?.setFilterValue(value === "all" ? undefined : value);
                   table.setPageIndex(0);
                 }}
+                value={billingFilter}
               >
                 {billingOptions.map((billing) => (
                   <DropdownMenuRadioItem key={billing.value} value={billing.value}>
@@ -208,27 +218,29 @@ export function RecentCustomersTable({ data }: { data: RecentCustomerRow[] }) {
           </DropdownMenu>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="outline" size="sm">
+              <Button size="sm" variant="outline">
                 <ArrowUpDown />
                 Sort
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
               <DropdownMenuRadioGroup
-                value={sortValue}
                 onValueChange={(value) => {
-                  const nextSorting: SortingState =
-                    value === "oldest"
-                      ? [{ id: "joined", desc: false }]
-                      : value === "name-asc"
-                        ? [{ id: "name", desc: false }]
-                        : value === "name-desc"
-                          ? [{ id: "name", desc: true }]
-                          : [{ id: "joined", desc: true }];
+                  let nextSorting: SortingState;
+                  if (value === "oldest") {
+                    nextSorting = [{ id: "joined", desc: false }];
+                  } else if (value === "name-asc") {
+                    nextSorting = [{ id: "name", desc: false }];
+                  } else if (value === "name-desc") {
+                    nextSorting = [{ id: "name", desc: true }];
+                  } else {
+                    nextSorting = [{ id: "joined", desc: true }];
+                  }
 
                   table.setSorting(nextSorting);
                   table.setPageIndex(0);
                 }}
+                value={sortValue}
               >
                 {sortOptions.map((option) => (
                   <DropdownMenuRadioItem key={option.value} value={option.value}>
@@ -247,7 +259,7 @@ export function RecentCustomersTable({ data }: { data: RecentCustomerRow[] }) {
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
                 {headerGroup.headers.map((header) => (
-                  <TableHead key={header.id} colSpan={header.colSpan} className="h-11 p-3 font-medium">
+                  <TableHead className="h-11 p-3 font-medium" colSpan={header.colSpan} key={header.id}>
                     {header.isPlaceholder ? null : flexRender(header.column.columnDef.header, header.getContext())}
                   </TableHead>
                 ))}
@@ -257,9 +269,9 @@ export function RecentCustomersTable({ data }: { data: RecentCustomerRow[] }) {
           <TableBody>
             {table.getRowModel().rows.length ? (
               table.getRowModel().rows.map((row) => (
-                <TableRow key={row.id} data-state={row.getIsSelected() && "selected"}>
+                <TableRow data-state={row.getIsSelected() && "selected"} key={row.id}>
                   {row.getVisibleCells().map((cell) => (
-                    <TableCell key={cell.id} className="p-3 align-middle">
+                    <TableCell className="p-3 align-middle" key={cell.id}>
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}
                     </TableCell>
                   ))}
@@ -267,7 +279,7 @@ export function RecentCustomersTable({ data }: { data: RecentCustomerRow[] }) {
               ))
             ) : (
               <TableRow>
-                <TableCell colSpan={table.getVisibleLeafColumns().length} className="h-24 text-center">
+                <TableCell className="h-24 text-center" colSpan={table.getVisibleLeafColumns().length}>
                   No results.
                 </TableCell>
               </TableRow>
@@ -283,16 +295,16 @@ export function RecentCustomersTable({ data }: { data: RecentCustomerRow[] }) {
         </div>
         <div className="flex w-full items-center gap-8 lg:w-fit">
           <div className="hidden items-center gap-2 lg:flex">
-            <Label htmlFor="recent-customers-rows-per-page" className="font-medium text-sm">
+            <Label className="font-medium text-sm" htmlFor="recent-customers-rows-per-page">
               Rows per page
             </Label>
             <Select
-              value={`${table.getState().pagination.pageSize}`}
               onValueChange={(value) => {
                 table.setPageSize(Number(value));
               }}
+              value={`${table.getState().pagination.pageSize}`}
             >
-              <SelectTrigger size="sm" className="w-20" id="recent-customers-rows-per-page">
+              <SelectTrigger className="w-20" id="recent-customers-rows-per-page" size="sm">
                 <SelectValue placeholder={table.getState().pagination.pageSize} />
               </SelectTrigger>
               <SelectContent side="top">
@@ -311,41 +323,41 @@ export function RecentCustomersTable({ data }: { data: RecentCustomerRow[] }) {
           </div>
           <div className="ml-auto flex items-center gap-2 lg:ml-0">
             <Button
-              variant="outline"
               className="hidden size-8 lg:flex"
-              size="icon"
-              onClick={() => table.setPageIndex(0)}
               disabled={!table.getCanPreviousPage()}
+              onClick={() => table.setPageIndex(0)}
+              size="icon"
+              variant="outline"
             >
               <span className="sr-only">Go to first page</span>
               <ChevronsLeft className="size-4" />
             </Button>
             <Button
-              variant="outline"
               className="size-8"
-              size="icon"
-              onClick={() => table.previousPage()}
               disabled={!table.getCanPreviousPage()}
+              onClick={() => table.previousPage()}
+              size="icon"
+              variant="outline"
             >
               <span className="sr-only">Go to previous page</span>
               <ChevronLeft className="size-4" />
             </Button>
             <Button
-              variant="outline"
               className="size-8"
-              size="icon"
-              onClick={() => table.nextPage()}
               disabled={!table.getCanNextPage()}
+              onClick={() => table.nextPage()}
+              size="icon"
+              variant="outline"
             >
               <span className="sr-only">Go to next page</span>
               <ChevronRight className="size-4" />
             </Button>
             <Button
-              variant="outline"
               className="hidden size-8 lg:flex"
-              size="icon"
-              onClick={() => table.setPageIndex(table.getPageCount() - 1)}
               disabled={!table.getCanNextPage()}
+              onClick={() => table.setPageIndex(table.getPageCount() - 1)}
+              size="icon"
+              variant="outline"
             >
               <span className="sr-only">Go to last page</span>
               <ChevronsRight className="size-4" />

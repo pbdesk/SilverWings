@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import React from "react";
 
 import { eachDayOfInterval, format, startOfDay, subDays } from "date-fns";
 import { Check, ChevronsUpDown, Download } from "lucide-react";
@@ -99,7 +99,7 @@ export function AnalyticsOverview() {
   };
 
   const handleDateRangeChange = (value: DateRange | undefined) => {
-    if (!value?.from || !value?.to) {
+    if (!(value?.from && value?.to)) {
       return;
     }
     setDateRange({ from: value.from, to: value.to });
@@ -109,11 +109,11 @@ export function AnalyticsOverview() {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
           <RiskViewSelect />
-          <FiltersPopover selectedFilters={selectedFilters} onToggle={handleFilterToggle} />
+          <FiltersPopover onToggle={handleFilterToggle} selectedFilters={selectedFilters} />
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <DateRangePicker value={dateRange} onChange={handleDateRangeChange} />
+          <DateRangePicker onChange={handleDateRangeChange} value={dateRange} />
           <Button variant="secondary">
             <Download />
             Export
@@ -133,7 +133,7 @@ function buildRevenueChartData(from: Date, to: Date) {
   let currentRevenue = 27_500;
 
   return days.map((day) => {
-    const nextRevenue = currentRevenue + Math.round((Math.random() - 0.45) * 4_000);
+    const nextRevenue = currentRevenue + Math.round((Math.random() - 0.45) * 4000);
     currentRevenue = Math.max(minRevenue, Math.min(maxRevenue, nextRevenue));
 
     return {
@@ -155,7 +155,7 @@ function SummaryRow({ revenueSeries }: { revenueSeries: Array<{ day: string; rev
   const minRevenue = Math.min(...revenueValues);
   const maxRevenue = Math.max(...revenueValues);
   const midpoint = (minRevenue + maxRevenue) / 2;
-  const halfRange = Math.max((maxRevenue - minRevenue) * 1.6, 4_500);
+  const halfRange = Math.max((maxRevenue - minRevenue) * 1.6, 4500);
 
   return (
     <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
@@ -171,22 +171,22 @@ function SummaryRow({ revenueSeries }: { revenueSeries: Array<{ day: string; rev
 
         <div className="flex flex-wrap items-center gap-2 text-muted-foreground text-sm">
           <span>Previous $1,141,000</span>
-          <Badge variant="outline" className="font-medium text-xs">
+          <Badge className="font-medium text-xs" variant="outline">
             Risk Ladder 30
           </Badge>
         </div>
         <div>
-          <ChartContainer config={revenueChartConfig} className="h-10 w-full rounded-md border">
+          <ChartContainer className="h-10 w-full rounded-md border" config={revenueChartConfig}>
             <ComposedChart data={revenueSeries} margin={{ left: 0, right: 0, top: 0, bottom: 0 }}>
               <XAxis dataKey="day" hide />
-              <YAxis hide domain={[midpoint - halfRange, midpoint + halfRange]} />
-              <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
+              <YAxis domain={[midpoint - halfRange, midpoint + halfRange]} hide />
+              <ChartTooltip content={<ChartTooltipContent />} cursor={false} />
               <Area
                 dataKey="revenue"
-                type="natural"
                 fill="var(--color-revenue)"
                 fillOpacity={0.14}
                 stroke="var(--color-revenue)"
+                type="natural"
               />
             </ComposedChart>
           </ChartContainer>
@@ -201,7 +201,7 @@ function SummaryRow({ revenueSeries }: { revenueSeries: Array<{ day: string; rev
         </CardHeader>
         <CardContent className="grid grid-cols-1 gap-4 px-4 sm:grid-cols-2 xl:grid-cols-4 xl:gap-0 xl:divide-x xl:[&>div:first-child]:pl-0 xl:[&>div:last-child]:pr-0 xl:[&>div]:px-5">
           {RISK_SUMMARY_METRICS.map((item) => (
-            <div key={item.key} className="min-w-0 space-y-1">
+            <div className="min-w-0 space-y-1" key={item.key}>
               <div className="text-muted-foreground text-sm">{item.label}</div>
               <div className="font-semibold text-2xl tabular-nums leading-tight">{item.value}</div>
               <div className="text-muted-foreground text-xs">{item.comparatorLabel}</div>
@@ -218,9 +218,9 @@ function RiskViewSelect() {
   const [value, setValue] = React.useState("risk-view");
 
   return (
-    <Popover open={open} onOpenChange={setOpen}>
+    <Popover onOpenChange={setOpen} open={open}>
       <PopoverTrigger asChild>
-        <Button variant="outline" role="combobox" aria-expanded={open} className="w-54 justify-between">
+        <Button aria-expanded={open} className="w-54 justify-between" role="combobox" variant="outline">
           <div className="flex items-center gap-2">
             <div
               className="size-2 rounded-full bg-primary"
@@ -240,11 +240,11 @@ function RiskViewSelect() {
               {riskViews.map((view) => (
                 <CommandItem
                   key={view.value}
-                  value={view.value}
                   onSelect={(currentValue) => {
                     setValue(currentValue);
                     setOpen(false);
                   }}
+                  value={view.value}
                 >
                   <div className="flex flex-col">
                     <span>{view.label}</span>
@@ -273,9 +273,9 @@ function FiltersPopover({
 
   return (
     <div className="flex items-center gap-2">
-      <Popover open={open} onOpenChange={setOpen}>
+      <Popover onOpenChange={setOpen} open={open}>
         <PopoverTrigger asChild>
-          <Button variant="outline" aria-expanded={open}>
+          <Button aria-expanded={open} variant="outline">
             Filters
             <Badge className="tabular-nums" variant="secondary">
               {activeCount}
@@ -286,17 +286,17 @@ function FiltersPopover({
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="font-semibold text-sm">Filters</h3>
-              <Badge variant="outline" className="font-medium text-xs tabular-nums">
+              <Badge className="font-medium text-xs tabular-nums" variant="outline">
                 Risk Ladder 30
               </Badge>
             </div>
             <div className="space-y-3">
               {FILTER_OPTIONS.map((item) => (
                 <FilterToggle
-                  key={item.key}
-                  id={item.key}
-                  label={item.label}
                   checked={selectedFilters.includes(item.key)}
+                  id={item.key}
+                  key={item.key}
+                  label={item.label}
                   onCheckedChange={(checked) => onToggle(item.key, checked)}
                 />
               ))}
@@ -325,8 +325,8 @@ function FilterToggle({
 }) {
   return (
     <div className="flex cursor-pointer items-center gap-2">
-      <Checkbox id={id} checked={checked} onCheckedChange={(value) => onCheckedChange(Boolean(value))} />
-      <Label htmlFor={id} className="cursor-pointer font-normal text-sm">
+      <Checkbox checked={checked} id={id} onCheckedChange={(value) => onCheckedChange(Boolean(value))} />
+      <Label className="cursor-pointer font-normal text-sm" htmlFor={id}>
         {label}
       </Label>
     </div>

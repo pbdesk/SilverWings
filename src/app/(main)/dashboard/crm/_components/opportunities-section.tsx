@@ -1,7 +1,7 @@
 "use client";
 "use no memo";
 
-import * as React from "react";
+import React from "react";
 
 import {
   type ColumnFiltersState,
@@ -91,8 +91,12 @@ export function OpportunitiesSection() {
       return Array.from({ length: pageCount }, (_, index) => index + 1);
     }
 
-    if (currentPage <= 2) return [1, 2, 3];
-    if (currentPage >= pageCount - 1) return [pageCount - 2, pageCount - 1, pageCount];
+    if (currentPage <= 2) {
+      return [1, 2, 3];
+    }
+    if (currentPage >= pageCount - 1) {
+      return [pageCount - 2, pageCount - 1, pageCount];
+    }
 
     return [currentPage - 1, currentPage, currentPage + 1];
   }, [currentPage, pageCount]);
@@ -109,16 +113,16 @@ export function OpportunitiesSection() {
             <div className="flex items-center gap-2">
               <Input
                 className="h-7 w-44 md:w-52"
-                placeholder="Search deals..."
-                value={searchQuery}
                 onChange={(event) => {
                   table.setGlobalFilter(event.target.value || undefined);
                   table.setPageIndex(0);
                 }}
+                placeholder="Search deals..."
+                value={searchQuery}
               />
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="outline" size="sm">
+                  <Button size="sm" variant="outline">
                     <ListFilter data-icon="inline-start" />
                     Stage
                     <ChevronDownIcon data-icon="inline-end" />
@@ -126,11 +130,11 @@ export function OpportunitiesSection() {
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-40">
                   <DropdownMenuRadioGroup
-                    value={stageFilter}
                     onValueChange={(value) => {
                       table.getColumn("stage")?.setFilterValue(value === "all" ? undefined : value);
                       table.setPageIndex(0);
                     }}
+                    value={stageFilter}
                   >
                     {stageOptions.map((option) => (
                       <DropdownMenuRadioItem key={option} value={option}>
@@ -142,7 +146,7 @@ export function OpportunitiesSection() {
               </DropdownMenu>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="outline" size="sm">
+                  <Button size="sm" variant="outline">
                     <ListFilter data-icon="inline-start" />
                     Health
                     <ChevronDownIcon data-icon="inline-end" />
@@ -150,11 +154,11 @@ export function OpportunitiesSection() {
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-40">
                   <DropdownMenuRadioGroup
-                    value={healthFilter}
                     onValueChange={(value) => {
                       table.getColumn("health")?.setFilterValue(value === "all" ? undefined : value);
                       table.setPageIndex(0);
                     }}
+                    value={healthFilter}
                   >
                     {healthOptions.map((option) => (
                       <DropdownMenuRadioItem key={option} value={option}>
@@ -174,7 +178,7 @@ export function OpportunitiesSection() {
                 {table.getHeaderGroups().map((headerGroup) => (
                   <TableRow key={headerGroup.id}>
                     {headerGroup.headers.map((header) => (
-                      <TableHead key={header.id} colSpan={header.colSpan}>
+                      <TableHead colSpan={header.colSpan} key={header.id}>
                         {header.isPlaceholder ? null : flexRender(header.column.columnDef.header, header.getContext())}
                       </TableHead>
                     ))}
@@ -184,7 +188,7 @@ export function OpportunitiesSection() {
               <TableBody className="**:data-[slot='table-row']:border-border/50 **:data-[slot='table-row']:hover:bg-transparent">
                 {table.getRowModel().rows.length ? (
                   table.getRowModel().rows.map((row) => (
-                    <TableRow key={row.id} data-state={row.getIsSelected() && "selected"}>
+                    <TableRow data-state={row.getIsSelected() && "selected"} key={row.id}>
                       {row.getVisibleCells().map((cell) => (
                         <TableCell key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</TableCell>
                       ))}
@@ -192,7 +196,7 @@ export function OpportunitiesSection() {
                   ))
                 ) : (
                   <TableRow>
-                    <TableCell colSpan={table.getVisibleLeafColumns().length} className="h-24 text-center">
+                    <TableCell className="h-24 text-center" colSpan={table.getVisibleLeafColumns().length}>
                       No results.
                     </TableCell>
                   </TableRow>
@@ -209,8 +213,8 @@ export function OpportunitiesSection() {
               <PaginationContent className="gap-1.5">
                 <PaginationItem>
                   <PaginationPrevious
+                    className={table.getCanPreviousPage() ? undefined : "pointer-events-none opacity-50"}
                     href="#"
-                    className={!table.getCanPreviousPage() ? "pointer-events-none opacity-50" : undefined}
                     onClick={(event) => {
                       preventPaginationNavigation(event);
                       table.previousPage();
@@ -236,15 +240,15 @@ export function OpportunitiesSection() {
                     </PaginationLink>
                   </PaginationItem>
                 ))}
-                {pageNumbers[pageNumbers.length - 1] < pageCount ? (
+                {(pageNumbers.at(-1) ?? 0) < pageCount ? (
                   <PaginationItem>
                     <PaginationEllipsis />
                   </PaginationItem>
                 ) : null}
                 <PaginationItem>
                   <PaginationNext
+                    className={table.getCanNextPage() ? undefined : "pointer-events-none opacity-50"}
                     href="#"
-                    className={!table.getCanNextPage() ? "pointer-events-none opacity-50" : undefined}
                     onClick={(event) => {
                       preventPaginationNavigation(event);
                       table.nextPage();

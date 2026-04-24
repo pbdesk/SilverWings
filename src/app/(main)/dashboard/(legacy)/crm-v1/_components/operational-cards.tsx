@@ -20,11 +20,11 @@ export function OperationalCards() {
           <CardTitle>Sales Pipeline</CardTitle>
         </CardHeader>
         <CardContent className="size-full">
-          <ChartContainer config={salesPipelineChartConfig} className="size-full">
+          <ChartContainer className="size-full" config={salesPipelineChartConfig}>
             <FunnelChart margin={{ left: 0, right: 0, top: 0, bottom: 0 }}>
-              <Funnel className="stroke-2 stroke-card" dataKey="value" data={salesPipelineChartData}>
-                <LabelList className="fill-foreground stroke-0" dataKey="stage" position="right" offset={10} />
-                <LabelList className="fill-foreground stroke-0" dataKey="value" position="left" offset={10} />
+              <Funnel className="stroke-2 stroke-card" data={salesPipelineChartData} dataKey="value">
+                <LabelList className="fill-foreground stroke-0" dataKey="stage" offset={10} position="right" />
+                <LabelList className="fill-foreground stroke-0" dataKey="value" offset={10} position="left" />
               </Funnel>
             </FunnelChart>
           </ChartContainer>
@@ -44,7 +44,7 @@ export function OperationalCards() {
         <CardContent>
           <div className="space-y-2.5">
             {regionSalesData.map((region) => (
-              <div key={region.region} className="space-y-0.5">
+              <div className="space-y-0.5" key={region.region}>
                 <div className="flex items-center justify-between">
                   <span className="font-medium text-sm">{region.region}</span>
                   <div className="flex items-baseline gap-1">
@@ -85,7 +85,7 @@ export function OperationalCards() {
         <CardContent>
           <ul className="space-y-2.5">
             {actionItems.map((item) => (
-              <li key={item.id} className="space-y-2 rounded-md border px-3 py-2">
+              <li className="space-y-2 rounded-md border px-3 py-2" key={item.id}>
                 <div className="flex items-center gap-2">
                   <Checkbox defaultChecked={item.checked} />
                   <span className="font-medium text-sm">{item.title}</span>

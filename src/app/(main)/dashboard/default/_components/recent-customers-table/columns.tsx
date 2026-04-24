@@ -31,18 +31,18 @@ export const recentCustomersColumns: ColumnDef<RecentCustomerRow>[] = [
     header: ({ table }) => (
       <div className="flex items-center justify-center">
         <Checkbox
+          aria-label="Select all customers on this page"
           checked={table.getIsAllPageRowsSelected() || (table.getIsSomePageRowsSelected() && "indeterminate")}
           onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
-          aria-label="Select all customers on this page"
         />
       </div>
     ),
     cell: ({ row }) => (
       <div className="flex items-center justify-center">
         <Checkbox
+          aria-label={`Select ${row.original.name}`}
           checked={row.getIsSelected()}
           onCheckedChange={(value) => row.toggleSelected(!!value)}
-          aria-label={`Select ${row.original.name}`}
         />
       </div>
     ),
@@ -79,7 +79,7 @@ export const recentCustomersColumns: ColumnDef<RecentCustomerRow>[] = [
     header: "Status",
     filterFn: "equalsString",
     cell: ({ row }) => (
-      <Badge variant="outline" className="px-1.5 text-muted-foreground">
+      <Badge className="px-1.5 text-muted-foreground" variant="outline">
         {row.original.status}
       </Badge>
     ),
@@ -89,7 +89,7 @@ export const recentCustomersColumns: ColumnDef<RecentCustomerRow>[] = [
     header: "Billing",
     filterFn: "equalsString",
     cell: ({ row }) => (
-      <Badge variant="outline" className="px-1.5 text-muted-foreground">
+      <Badge className="px-1.5 text-muted-foreground" variant="outline">
         {billingIcon(row.original.billing)}
         {row.original.billing}
       </Badge>
@@ -105,8 +105,12 @@ export const recentCustomersColumns: ColumnDef<RecentCustomerRow>[] = [
     accessorFn: (row) => {
       const daysSinceJoined = differenceInCalendarDays(endOfToday(), parseISO(row.joined));
 
-      if (daysSinceJoined <= 30) return ["30", "90"];
-      if (daysSinceJoined <= 90) return ["90"];
+      if (daysSinceJoined <= 30) {
+        return ["30", "90"];
+      }
+      if (daysSinceJoined <= 90) {
+        return ["90"];
+      }
       return [];
     },
     filterFn: "arrIncludes",

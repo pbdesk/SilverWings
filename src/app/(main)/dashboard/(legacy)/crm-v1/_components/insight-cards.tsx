@@ -23,7 +23,7 @@ export function InsightCards() {
           <CardTitle>Leads by Source</CardTitle>
         </CardHeader>
         <CardContent className="flex items-center gap-6">
-          <ChartContainer config={leadsBySourceChartConfig} className="mx-auto aspect-square max-h-48 flex-1">
+          <ChartContainer className="mx-auto aspect-square max-h-48 flex-1" config={leadsBySourceChartConfig}>
             <PieChart
               className="m-0"
               margin={{
@@ -33,29 +33,29 @@ export function InsightCards() {
                 bottom: 0,
               }}
             >
-              <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} />
+              <ChartTooltip content={<ChartTooltipContent hideLabel />} cursor={false} />
               <Pie
+                cornerRadius={4}
                 data={leadsBySourceChartData}
                 dataKey="leads"
-                nameKey="source"
                 innerRadius={65}
+                nameKey="source"
                 outerRadius={90}
                 paddingAngle={2}
-                cornerRadius={4}
               >
                 <Label
                   content={({ viewBox }) => {
                     if (viewBox && "cx" in viewBox && "cy" in viewBox) {
                       return (
-                        <text x={viewBox.cx} y={viewBox.cy} textAnchor="middle" dominantBaseline="middle">
+                        <text dominantBaseline="middle" textAnchor="middle" x={viewBox.cx} y={viewBox.cy}>
                           <tspan
+                            className="fill-foreground font-bold text-3xl tabular-nums"
                             x={viewBox.cx}
                             y={viewBox.cy}
-                            className="fill-foreground font-bold text-3xl tabular-nums"
                           >
                             {totalLeads.toLocaleString()}
                           </tspan>
-                          <tspan x={viewBox.cx} y={(viewBox.cy || 0) + 24} className="fill-muted-foreground">
+                          <tspan className="fill-muted-foreground" x={viewBox.cx} y={(viewBox.cy || 0) + 24}>
                             Leads
                           </tspan>
                         </text>
@@ -69,7 +69,7 @@ export function InsightCards() {
 
           <ul className="flex flex-col gap-3">
             {leadsBySourceChartData.map((item) => (
-              <li key={item.source} className="flex w-36 items-center justify-between">
+              <li className="flex w-36 items-center justify-between" key={item.source}>
                 <span className="flex items-center gap-2 text-xs capitalize">
                   <span
                     className="size-2.5 rounded-full"
@@ -88,10 +88,10 @@ export function InsightCards() {
           </ul>
         </CardContent>
         <CardFooter className="gap-2">
-          <Button size="sm" variant="outline" className="basis-1/2">
+          <Button className="basis-1/2" size="sm" variant="outline">
             View Full Report
           </Button>
-          <Button size="sm" variant="outline" className="basis-1/2">
+          <Button className="basis-1/2" size="sm" variant="outline">
             Download CSV
           </Button>
         </CardFooter>
@@ -102,40 +102,40 @@ export function InsightCards() {
           <CardTitle>Project Revenue vs. Target</CardTitle>
         </CardHeader>
         <CardContent className="size-full max-h-52">
-          <ChartContainer config={projectRevenueChartConfig} className="size-full">
+          <ChartContainer className="size-full" config={projectRevenueChartConfig}>
             <BarChart accessibilityLayer data={projectRevenueChartData} layout="vertical">
               <CartesianGrid horizontal={false} />
               <YAxis
+                axisLine={false}
                 dataKey="name"
-                type="category"
+                hide
+                tickFormatter={(value) => value.slice(0, 3)}
                 tickLine={false}
                 tickMargin={10}
-                axisLine={false}
-                tickFormatter={(value) => value.slice(0, 3)}
-                hide
+                type="category"
               />
-              <XAxis dataKey="actual" type="number" hide />
-              <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="line" />} />
-              <Bar stackId="a" dataKey="actual" fill="var(--color-actual)">
+              <XAxis dataKey="actual" hide type="number" />
+              <ChartTooltip content={<ChartTooltipContent indicator="line" />} cursor={false} />
+              <Bar dataKey="actual" fill="var(--color-actual)" stackId="a">
                 <LabelList
-                  dataKey="name"
-                  position="insideLeft"
-                  offset={8}
                   className="fill-primary-foreground text-xs"
+                  dataKey="name"
+                  offset={8}
+                  position="insideLeft"
                 />
                 <LabelList
-                  dataKey="actual"
-                  position="insideRight"
-                  offset={8}
                   className="fill-primary-foreground text-xs tabular-nums"
+                  dataKey="actual"
+                  offset={8}
+                  position="insideRight"
                 />
               </Bar>
-              <Bar stackId="a" dataKey="remaining" fill="var(--color-remaining)" radius={[0, 6, 6, 0]}>
+              <Bar dataKey="remaining" fill="var(--color-remaining)" radius={[0, 6, 6, 0]} stackId="a">
                 <LabelList
-                  dataKey="remaining"
-                  position="insideRight"
-                  offset={8}
                   className="fill-primary-foreground text-xs tabular-nums"
+                  dataKey="remaining"
+                  offset={8}
+                  position="insideRight"
                 />
               </Bar>
             </BarChart>

@@ -44,7 +44,7 @@ export function PipelineActivity() {
           <CardTitle>Qualified Lead Flow</CardTitle>
           <CardAction>
             <Select defaultValue="last-12-months">
-              <SelectTrigger size="sm" className="min-w-40">
+              <SelectTrigger className="min-w-40" size="sm">
                 <SelectValue placeholder="Select range" />
               </SelectTrigger>
               <SelectContent>
@@ -59,35 +59,35 @@ export function PipelineActivity() {
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-            <ChartContainer config={pipelineChartConfig} className="h-72 w-full lg:col-span-8">
-              <BarChart data={pipelineChartData} margin={{ left: 0, right: 0, top: 0, bottom: 0 }} barSize={38}>
+            <ChartContainer className="h-72 w-full lg:col-span-8" config={pipelineChartConfig}>
+              <BarChart barSize={38} data={pipelineChartData} margin={{ left: 0, right: 0, top: 0, bottom: 0 }}>
                 <defs>
                   <pattern
-                    id="crm-qualified-pattern"
-                    width="4"
                     height="4"
-                    patternUnits="userSpaceOnUse"
+                    id="crm-qualified-pattern"
                     patternTransform="rotate(45)"
+                    patternUnits="userSpaceOnUse"
+                    width="4"
                   >
-                    <rect width="6" height="6" fill="var(--color-qualified)" fillOpacity="0.15" />
+                    <rect fill="var(--color-qualified)" fillOpacity="0.15" height="6" width="6" />
                     <line
-                      x1="0"
-                      y1="0"
-                      x2="0"
-                      y2="6"
                       stroke="var(--color-qualified)"
-                      strokeWidth="1.25"
                       strokeOpacity="0.40"
+                      strokeWidth="1.25"
+                      x1="0"
+                      x2="0"
+                      y1="0"
+                      y2="6"
                     />
                   </pattern>
                 </defs>
-                <CartesianGrid vertical={false} strokeDasharray="0" />
+                <CartesianGrid strokeDasharray="0" vertical={false} />
                 <XAxis
+                  axisLine={false}
                   dataKey="date"
+                  tickFormatter={(value) => axisMonthFormatter.format(new Date(String(value)))}
                   tickLine={false}
                   tickMargin={10}
-                  axisLine={false}
-                  tickFormatter={(value) => axisMonthFormatter.format(new Date(String(value)))}
                 />
                 <YAxis hide />
                 <ChartTooltip
@@ -133,8 +133,8 @@ export function PipelineActivity() {
 
                 <div className="flex flex-col gap-2 pt-0.5">
                   <Progress
-                    value={discoveryProgress}
                     className="h-2.5 bg-chart-2/12 *:data-[slot='progress-indicator']:bg-chart-2"
+                    value={discoveryProgress}
                   />
                   <div className="flex items-center justify-between text-xs">
                     <div className="font-medium tabular-nums">{discoveryCallsBooked} booked</div>

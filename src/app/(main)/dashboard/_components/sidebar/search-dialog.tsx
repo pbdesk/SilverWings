@@ -1,5 +1,5 @@
 "use client";
-import * as React from "react";
+import React from "react";
 
 import { ChartBar, Forklift, Gauge, GraduationCap, LayoutDashboard, Search, ShoppingBag } from "lucide-react";
 
@@ -46,9 +46,9 @@ export function SearchDialog() {
   return (
     <>
       <Button
+        className="px-0! font-normal text-muted-foreground hover:no-underline"
         onClick={() => setOpen(true)}
         variant="link"
-        className="px-0! font-normal text-muted-foreground hover:no-underline"
       >
         <Search data-icon="inline-start" />
         Search
@@ -56,7 +56,7 @@ export function SearchDialog() {
           <span className="text-xs">⌘</span>J
         </kbd>
       </Button>
-      <CommandDialog open={open} onOpenChange={setOpen}>
+      <CommandDialog onOpenChange={setOpen} open={open}>
         <Command>
           <CommandInput placeholder="Search dashboards, users, and more…" />
           <CommandList>

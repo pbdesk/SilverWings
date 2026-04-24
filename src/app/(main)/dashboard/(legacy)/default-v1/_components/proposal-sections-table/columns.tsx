@@ -65,9 +65,9 @@ function DragHandle({ id }: { id: number }) {
     <Button
       {...attributes}
       {...listeners}
-      variant="ghost"
-      size="icon"
       className="size-7 text-muted-foreground hover:bg-transparent"
+      size="icon"
+      variant="ghost"
     >
       <GripVerticalIcon />
       <span className="sr-only">Drag to reorder</span>
@@ -81,7 +81,7 @@ function ProposalSectionDetailViewer({ item }: { item: ProposalSectionsRow }) {
   return (
     <Drawer direction={isMobile ? "bottom" : "right"}>
       <DrawerTrigger asChild>
-        <Button variant="link" className="w-fit px-0 text-left text-foreground">
+        <Button className="w-fit px-0 text-left text-foreground" variant="link">
           {item.header}
         </Button>
       </DrawerTrigger>
@@ -104,29 +104,29 @@ function ProposalSectionDetailViewer({ item }: { item: ProposalSectionsRow }) {
                 >
                   <CartesianGrid vertical={false} />
                   <XAxis
-                    dataKey="month"
-                    tickLine={false}
                     axisLine={false}
-                    tickMargin={8}
-                    tickFormatter={(value) => value.slice(0, 3)}
+                    dataKey="month"
                     hide
+                    tickFormatter={(value) => value.slice(0, 3)}
+                    tickLine={false}
+                    tickMargin={8}
                   />
-                  <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="dot" />} />
+                  <ChartTooltip content={<ChartTooltipContent indicator="dot" />} cursor={false} />
                   <Area
                     dataKey="mobile"
-                    type="natural"
                     fill="var(--color-mobile)"
                     fillOpacity={0.6}
-                    stroke="var(--color-mobile)"
                     stackId="a"
+                    stroke="var(--color-mobile)"
+                    type="natural"
                   />
                   <Area
                     dataKey="desktop"
-                    type="natural"
                     fill="var(--color-desktop)"
                     fillOpacity={0.4}
-                    stroke="var(--color-desktop)"
                     stackId="a"
+                    stroke="var(--color-desktop)"
+                    type="natural"
                   />
                 </AreaChart>
               </ChartContainer>
@@ -146,13 +146,13 @@ function ProposalSectionDetailViewer({ item }: { item: ProposalSectionsRow }) {
           <form className="flex flex-col gap-4">
             <div className="flex flex-col gap-3">
               <Label htmlFor="header">Header</Label>
-              <Input id="header" defaultValue={item.header} />
+              <Input defaultValue={item.header} id="header" />
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div className="flex flex-col gap-3">
                 <Label htmlFor="type">Type</Label>
                 <Select defaultValue={item.type}>
-                  <SelectTrigger id="type" className="w-full">
+                  <SelectTrigger className="w-full" id="type">
                     <SelectValue placeholder="Select a type" />
                   </SelectTrigger>
                   <SelectContent>
@@ -172,7 +172,7 @@ function ProposalSectionDetailViewer({ item }: { item: ProposalSectionsRow }) {
               <div className="flex flex-col gap-3">
                 <Label htmlFor="status">Status</Label>
                 <Select defaultValue={item.status}>
-                  <SelectTrigger id="status" className="w-full">
+                  <SelectTrigger className="w-full" id="status">
                     <SelectValue placeholder="Select a status" />
                   </SelectTrigger>
                   <SelectContent>
@@ -188,17 +188,17 @@ function ProposalSectionDetailViewer({ item }: { item: ProposalSectionsRow }) {
             <div className="grid grid-cols-2 gap-4">
               <div className="flex flex-col gap-3">
                 <Label htmlFor="target">Target</Label>
-                <Input id="target" defaultValue={item.target} />
+                <Input defaultValue={item.target} id="target" />
               </div>
               <div className="flex flex-col gap-3">
                 <Label htmlFor="limit">Limit</Label>
-                <Input id="limit" defaultValue={item.limit} />
+                <Input defaultValue={item.limit} id="limit" />
               </div>
             </div>
             <div className="flex flex-col gap-3">
               <Label htmlFor="reviewer">Reviewer</Label>
               <Select defaultValue={item.reviewer}>
-                <SelectTrigger id="reviewer" className="w-full">
+                <SelectTrigger className="w-full" id="reviewer">
                   <SelectValue placeholder="Select a reviewer" />
                 </SelectTrigger>
                 <SelectContent>
@@ -247,18 +247,18 @@ export const proposalSectionsColumns: ColumnDef<ProposalSectionsRow>[] = [
     header: ({ table }) => (
       <div className="flex items-center justify-center">
         <Checkbox
+          aria-label="Select all"
           checked={table.getIsAllPageRowsSelected() || (table.getIsSomePageRowsSelected() && "indeterminate")}
           onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
-          aria-label="Select all"
         />
       </div>
     ),
     cell: ({ row }) => (
       <div className="flex items-center justify-center">
         <Checkbox
+          aria-label="Select row"
           checked={row.getIsSelected()}
           onCheckedChange={(value) => row.toggleSelected(!!value)}
-          aria-label="Select row"
         />
       </div>
     ),
@@ -276,7 +276,7 @@ export const proposalSectionsColumns: ColumnDef<ProposalSectionsRow>[] = [
     header: "Section Type",
     cell: ({ row }) => (
       <div className="w-32">
-        <Badge variant="outline" className="px-1.5 text-muted-foreground">
+        <Badge className="px-1.5 text-muted-foreground" variant="outline">
           {row.original.type}
         </Badge>
       </div>
@@ -286,7 +286,7 @@ export const proposalSectionsColumns: ColumnDef<ProposalSectionsRow>[] = [
     accessorKey: "status",
     header: "Status",
     cell: ({ row }) => (
-      <Badge variant="outline" className="px-1.5 text-muted-foreground">
+      <Badge className="px-1.5 text-muted-foreground" variant="outline">
         {row.original.status === "Done" ? (
           <CircleCheckIcon className="fill-green-500 stroke-primary-foreground dark:fill-green-600" />
         ) : (
@@ -301,13 +301,13 @@ export const proposalSectionsColumns: ColumnDef<ProposalSectionsRow>[] = [
     header: () => <div className="w-full text-right">Target</div>,
     cell: ({ row }) => (
       <form onSubmit={createInlineSaveHandler(row.original.header)}>
-        <Label htmlFor={`${row.original.id}-target`} className="sr-only">
+        <Label className="sr-only" htmlFor={`${row.original.id}-target`}>
           Target
         </Label>
         <Input
-          id={`${row.original.id}-target`}
-          defaultValue={row.original.target}
           className="h-8 w-16 border-transparent bg-transparent text-right shadow-none hover:bg-input/30 focus-visible:border focus-visible:bg-background dark:bg-transparent dark:focus-visible:bg-input/30 dark:hover:bg-input/30"
+          defaultValue={row.original.target}
+          id={`${row.original.id}-target`}
         />
       </form>
     ),
@@ -317,13 +317,13 @@ export const proposalSectionsColumns: ColumnDef<ProposalSectionsRow>[] = [
     header: () => <div className="w-full text-right">Limit</div>,
     cell: ({ row }) => (
       <form onSubmit={createInlineSaveHandler(row.original.header)}>
-        <Label htmlFor={`${row.original.id}-limit`} className="sr-only">
+        <Label className="sr-only" htmlFor={`${row.original.id}-limit`}>
           Limit
         </Label>
         <Input
-          id={`${row.original.id}-limit`}
-          defaultValue={row.original.limit}
           className="h-8 w-16 border-transparent bg-transparent text-right shadow-none hover:bg-input/30 focus-visible:border focus-visible:bg-background dark:bg-transparent dark:focus-visible:bg-input/30 dark:hover:bg-input/30"
+          defaultValue={row.original.limit}
+          id={`${row.original.id}-limit`}
         />
       </form>
     ),
@@ -340,13 +340,13 @@ export const proposalSectionsColumns: ColumnDef<ProposalSectionsRow>[] = [
 
       return (
         <>
-          <Label htmlFor={`${row.original.id}-reviewer`} className="sr-only">
+          <Label className="sr-only" htmlFor={`${row.original.id}-reviewer`}>
             Reviewer
           </Label>
           <Select>
             <SelectTrigger
-              id={`${row.original.id}-reviewer`}
               className="w-38 **:data-[slot=select-value]:block **:data-[slot=select-value]:truncate"
+              id={`${row.original.id}-reviewer`}
               size="sm"
             >
               <SelectValue placeholder="Assign reviewer" />
@@ -367,7 +367,7 @@ export const proposalSectionsColumns: ColumnDef<ProposalSectionsRow>[] = [
     cell: () => (
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="ghost" className="flex size-8 text-muted-foreground data-[state=open]:bg-muted" size="icon">
+          <Button className="flex size-8 text-muted-foreground data-[state=open]:bg-muted" size="icon" variant="ghost">
             <EllipsisVerticalIcon />
             <span className="sr-only">Open menu</span>
           </Button>
@@ -392,10 +392,10 @@ export function DraggableProposalSectionsRow({ row }: { row: Row<ProposalSection
 
   return (
     <TableRow
-      ref={setNodeRef}
-      data-state={row.getIsSelected() && "selected"}
-      data-dragging={isDragging}
       className="relative z-0 data-[dragging=true]:z-10 data-[dragging=true]:opacity-80"
+      data-dragging={isDragging}
+      data-state={row.getIsSelected() && "selected"}
+      ref={setNodeRef}
       style={{
         transform: transform ? `translate3d(${transform.x}px, ${transform.y}px, 0)` : undefined,
         transition,

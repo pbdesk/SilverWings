@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import React from "react";
 
 import { format, subDays } from "date-fns";
 import type { DateRange } from "react-day-picker";
@@ -10,8 +10,8 @@ import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 
 interface DateRangePickerProps {
-  value?: DateRange;
   onChange?: (value: DateRange | undefined) => void;
+  value?: DateRange;
 }
 
 export function DateRangePicker({ value, onChange }: DateRangePickerProps) {
@@ -30,24 +30,27 @@ export function DateRangePicker({ value, onChange }: DateRangePickerProps) {
     onChange?.(nextValue);
   };
 
+  let dateLabel = "Select date";
+  if (dateRange?.from) {
+    dateLabel = dateRange.to
+      ? `${format(dateRange.from, "d MMM yyyy")} - ${format(dateRange.to, "d MMM yyyy")}`
+      : format(dateRange.from, "d MMM yyyy");
+  }
+
   return (
-    <Popover open={open} onOpenChange={setOpen}>
+    <Popover onOpenChange={setOpen} open={open}>
       <PopoverTrigger asChild>
-        <Button variant="outline" id="date" className="font-normal">
-          {dateRange?.from
-            ? dateRange.to
-              ? `${format(dateRange.from, "d MMM yyyy")} - ${format(dateRange.to, "d MMM yyyy")}`
-              : format(dateRange.from, "d MMM yyyy")
-            : "Select date"}
+        <Button className="font-normal" id="date" variant="outline">
+          {dateLabel}
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-auto overflow-hidden p-0" align="end">
+      <PopoverContent align="end" className="w-auto overflow-hidden p-0">
         <Calendar
-          mode="range"
           defaultMonth={dateRange?.from}
-          selected={dateRange}
-          onSelect={handleDateChange}
+          mode="range"
           numberOfMonths={2}
+          onSelect={handleDateChange}
+          selected={dateRange}
         />
       </PopoverContent>
     </Popover>

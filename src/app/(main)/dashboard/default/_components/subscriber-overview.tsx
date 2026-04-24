@@ -18,7 +18,7 @@ export function SubscriberOverview() {
         <CardTitle className="leading-none">18,426 Customers</CardTitle>
         <CardDescription>Recent customer records with plan, billing, status, and signup activity.</CardDescription>
         <CardAction>
-          <Button variant="outline" size="sm">
+          <Button size="sm" variant="outline">
             <Download />
             Export
           </Button>

@@ -21,7 +21,7 @@ export function PrimaryAccount() {
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="space-y-0.5">
-          <p className="font-medium text-xl tabular-nums">{formatCurrency(12450, { noDecimals: true })}</p>
+          <p className="font-medium text-xl tabular-nums">{formatCurrency(12_450, { noDecimals: true })}</p>
 
           <p className="text-muted-foreground text-xs">Available balance</p>
         </div>

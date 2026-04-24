@@ -55,7 +55,7 @@ export function CardOverview() {
           <div className="grid w-full place-items-center">
             <div className="relative flex aspect-8/5 w-full max-w-100 flex-col justify-between overflow-hidden rounded-xl bg-primary p-6">
               <div className="flex items-start justify-between">
-                <SimpleIcon icon={siApple} className="size-5 fill-primary-foreground sm:size-8" />
+                <SimpleIcon className="size-5 fill-primary-foreground sm:size-8" icon={siApple} />
               </div>
 
               <div className="space-y-1">
@@ -80,7 +80,7 @@ export function CardOverview() {
                     </div>
                   </div>
                 </div>
-                <SimpleIcon icon={siMastercard} className="size-7 fill-primary-foreground/80 sm:size-10" />
+                <SimpleIcon className="size-7 fill-primary-foreground/80 sm:size-10" icon={siMastercard} />
               </div>
             </div>
           </div>
@@ -109,7 +109,7 @@ export function CardOverview() {
               Manage Card
             </Button>
 
-            <Button className="w-full" variant="outline" size="sm">
+            <Button className="w-full" size="sm" variant="outline">
               Add Card
             </Button>
           </div>
@@ -120,7 +120,7 @@ export function CardOverview() {
 
             <div className="space-y-4">
               {upcomingPayments.map((transaction) => (
-                <div key={transaction.id} className="flex items-center gap-2">
+                <div className="flex items-center gap-2" key={transaction.id}>
                   <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-muted">
                     <transaction.icon className="size-5 text-muted-foreground" />
                   </div>

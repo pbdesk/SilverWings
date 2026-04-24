@@ -1,7 +1,7 @@
 "use client";
 "use no memo";
 
-import * as React from "react";
+import React from "react";
 
 import {
   type ColumnFiltersState,
@@ -88,7 +88,7 @@ export function RecentLeadsTable({ data }: { data: RecentLeadRow[] }) {
           <div className="flex items-center gap-2">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="outline" size="sm">
+                <Button size="sm" variant="outline">
                   <Settings2 data-icon="inline-start" />
                   View
                   <ChevronDownIcon data-icon="inline-end" />
@@ -103,8 +103,8 @@ export function RecentLeadsTable({ data }: { data: RecentLeadRow[] }) {
                     .filter((column) => typeof column.accessorFn !== "undefined" && column.getCanHide())
                     .map((column) => (
                       <DropdownMenuCheckboxItem
-                        key={column.id}
                         checked={column.getIsVisible()}
+                        key={column.id}
                         onCheckedChange={(value) => column.toggleVisibility(!!value)}
                       >
                         {COLUMN_LABELS[column.id] ?? column.id}
@@ -113,7 +113,7 @@ export function RecentLeadsTable({ data }: { data: RecentLeadRow[] }) {
                 </DropdownMenuGroup>
               </DropdownMenuContent>
             </DropdownMenu>
-            <Button variant="outline" size="sm">
+            <Button size="sm" variant="outline">
               <Download data-icon="inline-start" />
               <span className="hidden lg:inline">Export</span>
             </Button>
@@ -127,7 +127,7 @@ export function RecentLeadsTable({ data }: { data: RecentLeadRow[] }) {
               {table.getHeaderGroups().map((headerGroup) => (
                 <TableRow key={headerGroup.id}>
                   {headerGroup.headers.map((header) => (
-                    <TableHead key={header.id} colSpan={header.colSpan}>
+                    <TableHead colSpan={header.colSpan} key={header.id}>
                       {header.isPlaceholder ? null : flexRender(header.column.columnDef.header, header.getContext())}
                     </TableHead>
                   ))}
@@ -137,7 +137,7 @@ export function RecentLeadsTable({ data }: { data: RecentLeadRow[] }) {
             <TableBody className="**:data-[slot=table-cell]:first:w-8">
               {table.getRowModel().rows.length ? (
                 table.getRowModel().rows.map((row) => (
-                  <TableRow key={row.id} data-state={row.getIsSelected() && "selected"}>
+                  <TableRow data-state={row.getIsSelected() && "selected"} key={row.id}>
                     {row.getVisibleCells().map((cell) => (
                       <TableCell key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</TableCell>
                     ))}
@@ -145,7 +145,7 @@ export function RecentLeadsTable({ data }: { data: RecentLeadRow[] }) {
                 ))
               ) : (
                 <TableRow>
-                  <TableCell colSpan={table.getVisibleLeafColumns().length} className="h-24 text-center">
+                  <TableCell className="h-24 text-center" colSpan={table.getVisibleLeafColumns().length}>
                     No results.
                   </TableCell>
                 </TableRow>
@@ -160,16 +160,16 @@ export function RecentLeadsTable({ data }: { data: RecentLeadRow[] }) {
           </div>
           <div className="flex w-full items-center gap-8 lg:w-fit">
             <div className="hidden items-center gap-2 lg:flex">
-              <Label htmlFor="recent-leads-rows-per-page" className="font-medium text-sm">
+              <Label className="font-medium text-sm" htmlFor="recent-leads-rows-per-page">
                 Rows per page
               </Label>
               <Select
-                value={`${table.getState().pagination.pageSize}`}
                 onValueChange={(value) => {
                   table.setPageSize(Number(value));
                 }}
+                value={`${table.getState().pagination.pageSize}`}
               >
-                <SelectTrigger size="sm" className="w-20" id="recent-leads-rows-per-page">
+                <SelectTrigger className="w-20" id="recent-leads-rows-per-page" size="sm">
                   <SelectValue placeholder={table.getState().pagination.pageSize} />
                 </SelectTrigger>
                 <SelectContent side="top">
@@ -188,40 +188,40 @@ export function RecentLeadsTable({ data }: { data: RecentLeadRow[] }) {
             </div>
             <div className="ml-auto flex items-center gap-2 lg:ml-0">
               <Button
-                variant="outline"
                 className="hidden h-8 w-8 p-0 lg:flex"
-                onClick={() => table.setPageIndex(0)}
                 disabled={!table.getCanPreviousPage()}
+                onClick={() => table.setPageIndex(0)}
+                variant="outline"
               >
                 <span className="sr-only">Go to first page</span>
                 <ChevronsLeftIcon />
               </Button>
               <Button
-                variant="outline"
-                size="icon"
                 className="size-8"
-                onClick={() => table.previousPage()}
                 disabled={!table.getCanPreviousPage()}
+                onClick={() => table.previousPage()}
+                size="icon"
+                variant="outline"
               >
                 <span className="sr-only">Go to previous page</span>
                 <ChevronLeftIcon />
               </Button>
               <Button
-                variant="outline"
-                size="icon"
                 className="size-8"
-                onClick={() => table.nextPage()}
                 disabled={!table.getCanNextPage()}
+                onClick={() => table.nextPage()}
+                size="icon"
+                variant="outline"
               >
                 <span className="sr-only">Go to next page</span>
                 <ChevronRightIcon />
               </Button>
               <Button
-                variant="outline"
-                size="icon"
                 className="hidden size-8 lg:flex"
-                onClick={() => table.setPageIndex(table.getPageCount() - 1)}
                 disabled={!table.getCanNextPage()}
+                onClick={() => table.setPageIndex(table.getPageCount() - 1)}
+                size="icon"
+                variant="outline"
               >
                 <span className="sr-only">Go to last page</span>
                 <ChevronsRightIcon />

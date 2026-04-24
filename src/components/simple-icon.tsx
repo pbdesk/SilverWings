@@ -16,11 +16,11 @@ export function SimpleIcon({ icon, className, ...props }: SimpleIconProps) {
 
   return (
     <svg
-      viewBox="0 0 24 24"
-      aria-label={title}
       aria-hidden="false"
-      focusable="false"
+      aria-label={title}
       className={cn("size-5 fill-foreground", className)}
+      focusable="false"
+      viewBox="0 0 24 24"
       {...props}
     >
       <title>{title}</title>

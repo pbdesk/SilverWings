@@ -21,15 +21,15 @@ export type PreferencePersistence = "none" | "client-cookie" | "server-cookie" |
 /**
  * All available preference keys and their value types.
  */
-export type PreferenceValueMap = {
+export interface PreferenceValueMap {
+  content_layout: ContentLayout;
+  font: FontKey;
+  navbar_style: NavbarStyle;
+  sidebar_collapsible: SidebarCollapsible;
+  sidebar_variant: SidebarVariant;
   theme_mode: ThemeMode;
   theme_preset: ThemePreset;
-  font: FontKey;
-  content_layout: ContentLayout;
-  navbar_style: NavbarStyle;
-  sidebar_variant: SidebarVariant;
-  sidebar_collapsible: SidebarCollapsible;
-};
+}
 
 export type PreferenceKey = keyof PreferenceValueMap;
 

@@ -26,8 +26,8 @@ export function KpiCards() {
               <span className="text-3xl leading-none tracking-tight">$284,500</span>
 
               <Badge
-                variant="outline"
                 className="border-green-200 bg-green-500/10 text-green-700 dark:border-green-900/40 dark:bg-green-500/15 dark:text-green-300"
+                variant="outline"
               >
                 <TrendingUp />
                 +12%
@@ -51,7 +51,7 @@ export function KpiCards() {
             <div className="flex items-center gap-3">
               <span className="text-3xl leading-none tracking-tight">28.4%</span>
 
-              <Badge variant="outline" className="border-destructive/20 bg-destructive/10 text-destructive">
+              <Badge className="border-destructive/20 bg-destructive/10 text-destructive" variant="outline">
                 <TrendingDown />
                 -2.5%
               </Badge>
@@ -75,8 +75,8 @@ export function KpiCards() {
               <span className="text-3xl leading-none tracking-tight">42</span>
 
               <Badge
-                variant="outline"
                 className="border-green-200 bg-green-500/10 text-green-700 dark:border-green-900/40 dark:bg-green-500/15 dark:text-green-300"
+                variant="outline"
               >
                 <TrendingUp />
                 +7
@@ -101,8 +101,8 @@ export function KpiCards() {
               <span className="text-3xl leading-none tracking-tight">18.1%</span>
 
               <Badge
-                variant="outline"
                 className="border-green-200 bg-green-500/10 text-green-700 dark:border-green-900/40 dark:bg-green-500/15 dark:text-green-300"
+                variant="outline"
               >
                 <TrendingUp />
                 +1.6%

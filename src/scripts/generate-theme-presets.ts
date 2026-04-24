@@ -19,14 +19,19 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 
-const presetDir = path.resolve(__dirname, "../styles/presets");
+const presetDir = path.resolve(import.meta.dirname, "../styles/presets");
 
 if (!fs.existsSync(presetDir)) {
   console.error(`❌ Preset directory not found at: ${presetDir}`);
   process.exit(1);
 }
 
-const outputPath = path.resolve(__dirname, "../lib/preferences/theme.ts");
+const outputPath = path.resolve(import.meta.dirname, "../lib/preferences/theme.ts");
+
+const lightPrimaryRegex = /:root\[data-theme-preset="[^"]*"\][\s\S]*?--primary:\s*([^;]+);/;
+const darkPrimaryRegex = /\.dark:root\[data-theme-preset="[^"]*"\][\s\S]*?--primary:\s*([^;]+);/;
+const labelRegex = /label:\s*(.+)/;
+const valueRegex = /value:\s*(.+)/;
 
 const files = fs.readdirSync(presetDir).filter((file) => file.endsWith(".css"));
 
@@ -38,8 +43,8 @@ const presets = files.map((file) => {
   const filePath = path.join(presetDir, file);
   const content = fs.readFileSync(filePath, "utf8");
 
-  const labelMatch = content.match(/label:\s*(.+)/);
-  const valueMatch = content.match(/value:\s*(.+)/);
+  const labelMatch = content.match(labelRegex);
+  const valueMatch = content.match(valueRegex);
 
   if (!labelMatch) {
     console.warn(`⚠️ No 'label:' found in ${file}, using filename as fallback.`);
@@ -51,22 +56,22 @@ const presets = files.map((file) => {
   const label = labelMatch?.[1]?.trim() ?? file.replace(".css", "");
   const value = valueMatch?.[1]?.trim() ?? file.replace(".css", "");
 
-  const lightPrimaryMatch = content.match(/:root\[data-theme-preset="[^"]*"\][\s\S]*?--primary:\s*([^;]+);/);
-  const darkPrimaryMatch = content.match(/\.dark:root\[data-theme-preset="[^"]*"\][\s\S]*?--primary:\s*([^;]+);/);
+  const lightPrimaryMatch = content.match(lightPrimaryRegex);
+  const darkPrimaryMatch = content.match(darkPrimaryRegex);
 
   const primary = {
     light: lightPrimaryMatch?.[1]?.trim() ?? "",
     dark: darkPrimaryMatch?.[1]?.trim() ?? "",
   };
 
-  if (!lightPrimaryMatch || !darkPrimaryMatch) {
+  if (!(lightPrimaryMatch && darkPrimaryMatch)) {
     console.warn(`⚠️ Missing --primary for ${file} (light or dark). Check CSS syntax.`);
   }
 
   return { label, value, primary };
 });
 
-const globalStylesPath = path.resolve(__dirname, "../app/globals.css");
+const globalStylesPath = path.resolve(import.meta.dirname, "../app/globals.css");
 
 let globalContent = "";
 try {
