@@ -48,7 +48,7 @@
   "name": "studio-admin",
   "scripts": {
     "audit": "bun audit --audit-level=high",
-    "dev": "next dev",
+    "dev": "next dev --port 3010 --hostname silverwings.dev --experimental-https --experimental-https-key ./certs/silverwings.dev-key.pem --experimental-https-cert ./certs/silverwings.dev.pem",
     "build": "next build",
     "start": "next start",
     "lint": "biome lint",
